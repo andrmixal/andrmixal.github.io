@@ -1,16 +1,23 @@
 (function(){
-var LB={ru:['← Назад к документам','Скачать','Открыть PDF отдельно'],uk:['← Назад до документів','Завантажити','Відкрити PDF окремо'],en:['← Back to documents','Download','Open PDF separately'],de:['← Zurück zu den Dokumenten','Herunterladen','PDF separat öffnen'],tr:['← Belgelere dön','İndir','PDF\'yi ayrı aç'],fr:['← Retour aux documents','Télécharger','Ouvrir le PDF séparément'],bg:['← Назад към документите','Изтегли','Отвори PDF отделно'],pl:['← Wróć do dokumentów','Pobierz','Otwórz PDF osobno']};
+var BK={ru:'← Назад',uk:'← Назад',en:'← Back',de:'← Zurück',tr:'← Geri',fr:'← Retour',bg:'← Назад',pl:'← Wstecz'};
+var LB={ru:['← Назад к документам'],uk:['← Назад до документів'],en:['← Back to documents'],de:['← Zurück zu den Dokumenten'],tr:['← Belgelere dön'],fr:['← Retour aux documents'],bg:['← Назад към документите'],pl:['← Wróć do dokumentów']};
 var m=location.pathname.match(/\/(ru|uk|en|de|tr|fr|bg|pl)\/([^\/]*)$/);
-if(!m)return;
-var L=m[1],cur=m[2],T=LB[L];
-// PDF links -> wrapper page with a way back
+var L,cur;
+if(m){L=m[1];cur='/'+L+'/'+m[2]}
+else if(/\/(replies|letters)\/[^\/]*$/.test(location.pathname)){var r=document.referrer.match(/\/(ru|uk|en|de|tr|fr|bg|pl)\//);L=r?r[1]:'ru';cur=location.pathname}
+else return;
+var T=LB[L];
+var HAS_LB=!!document.getElementById('lbjs');
 document.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
  if(e.metaKey||e.ctrlKey||e.shiftKey||a.hasAttribute('download'))return;
  var h=a.getAttribute('href');
- if(!/^\.\.\/files\/[^?#]*\.pdf$/i.test(h))return;
- e.preventDefault();
- location.href='../viewer.html?l='+L+'&b='+encodeURIComponent(cur+location.hash)+'&f='+encodeURIComponent(h.replace('../',''));
+ var mm=h.match(/^(?:\.\.\/)(files\/[^?#]*\.(pdf|jpe?g|png|gif|webp|bmp|heic|mp4))$/i);
+ if(!mm)return;
+ var ext=mm[2].toLowerCase();
+ if(HAS_LB&&/^(jpe?g|png|gif|webp|bmp)$/.test(ext))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ location.href='/viewer.html?l='+L+'&b='+encodeURIComponent(cur+location.hash)+'&f='+encodeURIComponent(mm[1]);
 },true);
 // image viewer: add a visible back button
 new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){
