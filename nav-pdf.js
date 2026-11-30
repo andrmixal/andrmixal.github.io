@@ -1,3 +1,4 @@
+(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang a');if(a){var m=(a.getAttribute('href')||'').match(/\/(ru|uk|en|de|tr|fr|bg|pl)\//);if(m)localStorage.setItem('lang_pref',m[1])}})}catch(x){}})();
 (function(){
 var BK={ru:'← Назад',uk:'← Назад',en:'← Back',de:'← Zurück',tr:'← Geri',fr:'← Retour',bg:'← Назад',pl:'← Wstecz'};
 var LB={ru:['← Назад к документам'],uk:['← Назад до документів'],en:['← Back to documents'],de:['← Zurück zu den Dokumenten'],tr:['← Belgelere dön'],fr:['← Retour aux documents'],bg:['← Назад към документите'],pl:['← Wróć do dokumentów']};
