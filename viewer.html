@@ -16,6 +16,12 @@ html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;backgr
 #doc{max-width:900px;margin:0 auto;padding:10px 8px 30px}
 .pg{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 #st{text-align:center;color:#666;font-size:14px;padding:14px}
+@media print{
+#bar,#st{display:none!important}
+body{background:#fff}
+#doc{max-width:none;margin:0;padding:0}
+.pg{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:100%}
+}
 @media(max-width:700px){#doc{padding:8px 4px 24px}}
 </style>
 </head>
@@ -24,7 +30,7 @@ html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;backgr
 <a class="btn s" id="bk" href="#">&#8592; <span id="lbk">Back</span></a>
 <span class="sp"></span>
 <a class="btn p" id="dl" href="#" download><span id="ldl">Download</span></a>
-<a class="btn p" id="pr" href="#" target="_blank" rel="noopener"><span id="lpr">Print</span></a>
+<button class="btn p" id="pr" type="button"><span id="lpr">Print</span></button>
 </div>
 <div id="doc"></div>
 <div id="st"></div>
@@ -45,7 +51,8 @@ var url='/'+f;
 var name=f.split('/').pop();
 document.title=name;
 document.getElementById('dl').href=url;
-document.getElementById('pr').href=url;
+var rdone=false;
+document.getElementById('pr').onclick=function(){if(rdone){window.print();}};
 var bk=document.getElementById('bk');
 bk.onclick=function(e){if(document.referrer&&document.referrer.indexOf(location.origin)===0){e.preventDefault();history.back();}else{bk.href='/'+lang+'/access.html';}};
 var doc=document.getElementById('doc');
@@ -63,7 +70,7 @@ async function render(){
     await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
   }
 }
-render().catch(function(e){st.textContent=L[lang][4];});
+render().then(function(){rdone=true;}).catch(function(e){st.textContent=L[lang][4];});
 </script>
 </body>
 </html>
