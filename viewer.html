@@ -1,20 +1,50 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PDF</title>
-<style>html,body{margin:0;height:100%;font-family:system-ui,Arial,sans-serif}#bar{position:fixed;top:0;left:0;right:0;height:52px;background:#f3f5f7;border-bottom:1px solid #ccd;display:flex;align-items:center;gap:8px;padding:0 10px;box-sizing:border-box;z-index:2}#bar a{background:#0b57d0;color:#fff;text-decoration:none;padding:9px 14px;border-radius:20px;font-size:15px;font-weight:600;white-space:nowrap}#bar a.s{background:#fff;color:#0b57d0;border:1px solid #0b57d0}#bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#555}#box{position:absolute;top:52px;left:0;right:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#222}</style></head><body>
-<div id="bar"><a id="bk" href="index.html"></a><span id="nm"></span><a class="s" id="dl" download></a></div><div id="box"></div>
-<script>(function(){
-var BK={ru:'← Назад',uk:'← Назад',en:'← Back',de:'← Zurück',tr:'← Geri',fr:'← Retour',bg:'← Назад',pl:'← Wstecz'};
-var DL={ru:'Скачать',uk:'Завантажити',en:'Download',de:'Herunterladen',tr:'İndir',fr:'Télécharger',bg:'Изтегли',pl:'Pobierz'};
-var q=new URLSearchParams(location.search),L=q.get('l'),f=q.get('f')||'',b=q.get('b')||'';
-if(!BK[L])L='ru';
-var em=f.match(/\.(pdf|jpe?g|png|gif|webp|bmp|heic|mp4)$/i);
-if(!em||!/^files\/[^?#:]*$/.test(f)||f.indexOf('..')>-1){location.replace('/'+L+'/documents.html');return}
-if(!/^\/(?:(?:ru|uk|en|de|tr|fr|bg|pl|replies|letters)\/[A-Za-z0-9._\-]+|)(#[\w\-]*)?$/.test(b)||b==='')b='/'+L+'/documents.html';
-var ext=em[1].toLowerCase(),bk=document.getElementById('bk');bk.textContent=BK[L];bk.href=b;
-var name=decodeURIComponent(f.split('/').pop());document.getElementById('nm').textContent=name;document.title=name;
-var dl=document.getElementById('dl');dl.textContent=DL[L];dl.href='/'+f;dl.setAttribute('download',name);
-var box=document.getElementById('box'),el;
-if(ext==='pdf'){el=document.createElement('iframe');el.src='/'+f;el.style.cssText='width:100%;height:100%;border:0'}
-else if(ext==='mp4'){el=document.createElement('video');el.src='/'+f;el.controls=true;el.style.cssText='max-width:100%;max-height:100%;display:block;margin:auto'}
-else{el=document.createElement('img');el.src='/'+f;el.alt=name;el.style.cssText='max-width:100%;height:auto;display:block;margin:0 auto'}
-box.appendChild(el);
-})()</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>PDF</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,Arial,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:#f5f5f7;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:2}
+#bar .t{flex:1;min-width:120px;font-size:14px;color:#333;overflow-wrap:anywhere}
+.btn{display:inline-block;font:600 16px/38px system-ui,Arial,sans-serif;height:40px;padding:0 16px;box-sizing:border-box;border-radius:6px;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid #0b57d0}
+.btn.p{background:#0b57d0;color:#fff}
+.btn.s{background:#fff;color:#0b57d0}
+#fr{width:100%;height:calc(100% - 57px);height:calc(100dvh - 57px);border:0;display:block}
+@media(max-width:700px){.btn{flex:1;text-align:center;font-size:17px}#bar .t{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div id="bar">
+<a class="btn s" id="bk" href="#">&#8592; <span id="lbk">Back</span></a>
+<span class="t" id="fn"></span>
+<a class="btn p" id="dl" href="#" download><span id="ldl">Download</span></a>
+<a class="btn p" id="pr" href="#" target="_blank" rel="noopener"><span id="lpr">Print</span></a>
+</div>
+<iframe id="fr" title="PDF"></iframe>
+<script>
+(function(){
+var L={en:["Back","Download","Print"],uk:["Назад","Скачати","Друкувати"],ru:["Назад","Скачать","Распечатать"],de:["Zurück","Herunterladen","Drucken"],tr:["Geri","İndir","Yazdır"],fr:["Retour","Télécharger","Imprimer"],bg:["Назад","Изтегляне","Печат"],pl:["Wstecz","Pobierz","Drukuj"]};
+var q=new URLSearchParams(location.search);
+var f=q.get('f')||'';
+if(!/^[A-Za-z0-9\/_.()% -]+\.pdf$/i.test(f)||f.indexOf('..')>=0){document.getElementById('fn').textContent='?';return;}
+var lang=(q.get('lang')||'en');if(!L[lang])lang='en';
+document.documentElement.lang=lang;
+document.getElementById('lbk').textContent=L[lang][0];
+document.getElementById('ldl').textContent=L[lang][1];
+document.getElementById('lpr').textContent=L[lang][2];
+var url='/'+f;
+document.title=f.split('/').pop();
+document.getElementById('fn').textContent=f.split('/').pop();
+document.getElementById('dl').href=url;
+document.getElementById('pr').href=url;
+document.getElementById('fr').src=url;
+var bk=document.getElementById('bk');
+bk.onclick=function(e){if(document.referrer&&document.referrer.indexOf(location.origin)===0){e.preventDefault();history.back();}else{bk.href='/'+lang+'/access.html';}};
+})();
+</script>
+</body>
+</html>
