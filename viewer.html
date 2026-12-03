@@ -40,7 +40,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.mjs';
 var L={en:["Back","Download","Print","Loading…","Could not display the PDF. Use Download or Print."],uk:["Назад","Скачати","Друкувати","Завантаження…","Не вдалося показати PDF. Скористайтеся «Скачати» або «Друкувати»."],ru:["Назад","Скачать","Распечатать","Загрузка…","Не удалось показать PDF. Воспользуйтесь «Скачать» или «Распечатать»."],de:["Zurück","Herunterladen","Drucken","Wird geladen…","PDF konnte nicht angezeigt werden. Bitte „Herunterladen“ oder „Drucken“ verwenden."],tr:["Geri","İndir","Yazdır","Yükleniyor…","PDF gösterilemedi. „İndir“ veya „Yazdır“ kullanın."],fr:["Retour","Télécharger","Imprimer","Chargement…","Impossible d'afficher le PDF. Utilisez « Télécharger » ou « Imprimer »."],bg:["Назад","Изтегляне","Печат","Зареждане…","PDF не може да се покаже. Ползвайте „Изтегляне“ или „Печат“."],pl:["Wstecz","Pobierz","Drukuj","Wczytywanie…","Nie udało się wyświetlić PDF. Użyj „Pobierz“ lub „Drukuj“."]};
 var q=new URLSearchParams(location.search);
 var f=q.get('f')||'';
-if(!/^[A-Za-z0-9\/_.()% -]+\.pdf$/i.test(f)||f.indexOf('..')>=0){throw new Error('bad file');}
+if(!/^[A-Za-z0-9\/_.()% ,''-]+\.pdf$/i.test(f)||f.indexOf('..')>=0){throw new Error('bad file');}
 var lang=(q.get('lang')||'en');if(!L[lang])lang='en';
 document.documentElement.lang=lang;
 document.getElementById('lbk').textContent=L[lang][0];
