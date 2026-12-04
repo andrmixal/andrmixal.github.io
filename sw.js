@@ -82,7 +82,7 @@ si.addEventListener('input',function(){
  });
 });
 /* visit counter in footer */
-var ft=document.querySelector('footer');
+var ft=document.querySelector('footer')||document.querySelector('main');
 var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'')||'index';
 fetch(API+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page})}).catch(function(){});
 if(ft){var vv=document.createElement('div');vv.className='swv';ft.appendChild(vv);
