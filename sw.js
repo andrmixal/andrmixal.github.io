@@ -87,6 +87,10 @@ wm.querySelector('form').addEventListener('submit',function(e){
 var ft=document.querySelector('footer')||document.querySelector('main');
 var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'')||'index';
 fetch(API+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page})}).catch(function(){});
-if(ft){ft.style.overflow='hidden';var vv=document.createElement('a');vv.className='swv';vv.href='https://site-likes.andrmixal.workers.dev/admin';vv.target='_blank';vv.rel='noopener noreferrer';vv.style.color='inherit';vv.style.textDecoration='none';vv.style.cssFloat='right';vv.style.marginTop='0';ft.appendChild(vv);sh.style.cssFloat='right';sh.style.marginLeft='8px';ft.appendChild(sh);pn.style.cssFloat='right';pn.style.marginLeft='8px';ft.appendChild(pn);
+if(ft){
+var fps=ft.querySelectorAll('p');
+var fline=fps.length?fps[fps.length-1]:ft;
+fline.style.overflow='hidden';
+var vv=document.createElement('a');vv.className='swv';vv.href='https://site-likes.andrmixal.workers.dev/admin';vv.target='_blank';vv.rel='noopener noreferrer';vv.style.color='inherit';vv.style.textDecoration='none';vv.style.cssFloat='right';vv.style.marginTop='0';fline.appendChild(vv);sh.style.cssFloat='right';sh.style.marginLeft='8px';fline.appendChild(sh);pn.style.cssFloat='right';pn.style.marginLeft='8px';fline.appendChild(pn);
  fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(j){vv.textContent='👁 '+(j.total||0)+' '+t('visits')}).catch(function(){});}
 })();
