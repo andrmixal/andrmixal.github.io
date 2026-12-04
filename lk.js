@@ -2,6 +2,7 @@
 (function(){
 var API='https://site-likes.andrmixal.workers.dev';
 var css='#lk{display:flex;gap:10px;margin:18px 0 4px;align-items:center}'
++'.lk-down{display:none!important}'
 +'#lk .lk{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid #cfd6dd;border-radius:999px;background:#fff;color:#1d1d1f;font:inherit;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer}'
 +'#lk .lk:hover:not(:disabled){background:#f2f6fa}'
 +'#lk .lk.on{border-color:#0b57d0;background:#e3f0ff}'

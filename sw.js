@@ -33,13 +33,13 @@ var hdr=document.querySelector('header .t'); if(!hdr)return;
 var lk=document.getElementById('lk');
 function addBtn(el){ if(lk) hdr.insertBefore(el,lk); else hdr.appendChild(el); }
 /* share */
-var sh=mk('<button class="swb" type="button" title="'+t('share')+'">🔗 <span>'+t('share')+'</span></button>');
+var sh=mk('<button class="swb" type="button" title="'+t('share')+'">➤</button>');
 sh.addEventListener('click',function(){
  var data={title:document.title,url:location.href};
  if(navigator.share){navigator.share(data).catch(function(){});}
- else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var s=sh.querySelector('span'),o=s.textContent;s.textContent=t('copied');setTimeout(function(){s.textContent=o},1800);});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=sh.textContent;sh.textContent='✓';sh.title=t('copied');setTimeout(function(){sh.textContent=o;sh.title=t('share')},1800);});}
 });
-addBtn(sh);
+hdr.appendChild(sh);
 /* pencil */
 var pn=mk('<button class="swb" type="button" title="'+t('wtitle')+'">✏️</button>');
 addBtn(pn);
