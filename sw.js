@@ -16,7 +16,9 @@ var T={
  search:{uk:'Пошук по сайту',en:'Search the site',ru:'Поиск по сайту',de:'Suche auf der Website',tr:'Sitede ara',fr:'Rechercher sur le site',bg:'Търсене в сайта',pl:'Szukaj w witrynie'},
  hint:{uk:'Без email я не зможу відповісти',en:'Without an email I cannot reply',ru:'Без email я не смогу ответить',de:'Ohne E-Mail kann ich nicht antworten',tr:'E-posta olmadan yanıt veremem',fr:'Sans e-mail, je ne peux pas répondre',bg:'Без имейл не мога да отговоря',pl:'Bez e-maila nie mogę odpowiedzieć'},
  nores:{uk:'Нічого не знайдено',en:'Nothing found',ru:'Ничего не найдено',de:'Nichts gefunden',tr:'Sonuç yok',fr:'Aucun résultat',bg:'Нищо не е намерено',pl:'Nic nie znaleziono'},
- visits:{uk:'відвідувань',en:'visits',ru:'посещений',de:'Besuche',tr:'ziyaret',fr:'visites',bg:'посещения',pl:'wizyt'}
+ visits:{uk:'відвідувань',en:'visits',ru:'посещений',de:'Besuche',tr:'ziyaret',fr:'visites',bg:'посещения',pl:'wizyt'},
+ sendme:{uk:'Надіслати мені',en:'Send to me',ru:'Отправить мне',de:'An mich senden',tr:'Bana gönder',fr:"M'envoyer",bg:'Изпратете ми',pl:'Wyślij do mnie'},
+ sendnote:{uk:'Для Telegram і Viber посилання скопійовано — вставте його в чат',en:'For Telegram and Viber the link is copied — paste it into the chat',ru:'Для Telegram и Viber ссылка скопирована — вставьте её в чат',de:'Für Telegram und Viber wurde der Link kopiert — im Chat einfügen',tr:'Telegram ve Viber için bağlantı kopyalandı — sohbete yapıştırın',fr:'Pour Telegram et Viber, le lien est copié — collez-le dans le chat',bg:'За Telegram и Viber връзката е копирана — поставете я в чата',pl:'Dla Telegrama i Vibera link został skopiowany — wklej go w czacie'}
 };
 function t(k){return (T[k]&&T[k][L])||T[k]['uk']}
 var css='.swb{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;height:32px;min-width:44px;box-sizing:border-box;border:1px solid #cfd6dd;border-radius:999px;background:#fff;color:#1d1d1f;font:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;text-decoration:none;flex:none}'
@@ -28,7 +30,12 @@ var css='.swb{display:inline-flex;align-items:center;justify-content:center;gap:
 +'.swm .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;cursor:pointer;color:#666}'
 +'.swm .hp{position:absolute;left:-9999px}.swm .res a{display:block;padding:7px 4px;border-bottom:1px solid #eee;color:#0b57d0;text-decoration:none}'
 +'.swm .res a:hover{background:#f3f5f7}.swm .res div{font-size:13px;color:#555}'
-+'.swv{font-size:13px;color:#777;margin-top:10px}';
++'.swv{font-size:13px;color:#777;margin-top:10px}'
++'.slinks{display:flex;flex-direction:column;gap:8px;margin-top:12px}'
++'.slinks .sl{display:block;text-align:center;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:600;color:#fff;text-decoration:none}'
++'.slinks .wa{background:#25D366;color:#083}'
++'.slinks .wa{color:#fff}.slinks .tg{background:#2AABEE}.slinks .vb{background:#7360f2}'
++'.sn{font-size:12px;color:#777;margin-top:10px;line-height:1.4}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function mk(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
 var hdr=document.querySelector('header .t'); if(!hdr)return;
@@ -37,10 +44,23 @@ function addBtn(el){ if(lk) hdr.insertBefore(el,lk); else hdr.appendChild(el); }
 /* share */
 var shSvg='<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em"><path d="M13 5.5l7 6.5-7 6.5v-4.2c-5.2 0-8.6 1.7-10.5 5.2 0-6 3.4-9.9 10.5-10.4V5.5z"/></svg>';
 var sh=mk('<button class="swb" type="button" title="'+t('share')+'">'+shSvg+'</button>');
+var PHONE='380970121212';
 sh.addEventListener('click',function(){
- var data={title:document.title,url:location.href};
- if(navigator.share){navigator.share(data).catch(function(){});}
- else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=sh.innerHTML;sh.innerHTML='✓';sh.title=t('copied');setTimeout(function(){sh.innerHTML=o;sh.title=t('share')},1800);});}
+ var url=location.href, e=encodeURIComponent(document.title+'\n'+url);
+ var w=document.createElement('div');w.className='swm';w.style.display='block';
+ w.innerHTML='<div class="bx"><div class="x">&times;</div><div class="ttl">'+t('sendme')+'</div>'
+  +'<div class="slinks">'
+  +'<a class="sl wa" href="https://wa.me/'+PHONE+'?text='+e+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
+  +'<a class="sl tg" href="https://t.me/+'+PHONE+'" target="_blank" rel="noopener noreferrer">Telegram</a>'
+  +'<a class="sl vb" href="viber://chat?number=%2B'+PHONE+'">Viber</a></div>'
+  +'<div class="sn">'+t('sendnote')+'</div></div>';
+ document.body.appendChild(w);
+ var copied=false;
+ function cp(){if(copied)return;copied=true;if(navigator.clipboard)navigator.clipboard.writeText(url).catch(function(){});}
+ w.querySelector('.tg').addEventListener('click',cp);
+ w.querySelector('.vb').addEventListener('click',cp);
+ w.querySelector('.x').addEventListener('click',function(){w.remove()});
+ w.addEventListener('click',function(ev){if(ev.target===w)w.remove()});
 });
 hdr.appendChild(sh);
 /* pencil */
