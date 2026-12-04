@@ -93,7 +93,7 @@ var bar=document.createElement('div');bar.className='swbar';
 var left=document.createElement('div');left.className='swl';
 var vv=document.createElement('a');vv.className='swv';vv.href='https://site-likes.andrmixal.workers.dev/admin';vv.target='_blank';vv.rel='noopener noreferrer';vv.style.color='inherit';vv.style.textDecoration='none';
 if(bk&&bk.parentNode){bk.parentNode.insertBefore(bar,bk);left.appendChild(bk);}else{ft.appendChild(bar);}
-left.appendChild(pn);bar.appendChild(left);bar.appendChild(vv);var rt=document.createElement('div');rt.className='swr';rt.appendChild(sh);bar.appendChild(rt);
+bar.appendChild(left);if(lk)hdr.insertBefore(pn,lk);else hdr.appendChild(pn);pn.style.marginLeft='10px';bar.appendChild(vv);var rt=document.createElement('div');rt.className='swr';rt.appendChild(sh);bar.appendChild(rt);
 var cs=document.createElement('style');cs.textContent='.swbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px}.swbar .swl{display:flex;align-items:center;gap:8px;grid-column:1}.swbar .swv{grid-column:2;margin:0;text-align:center;white-space:nowrap;font-size:13px}.swbar .swr{grid-column:3;display:flex;justify-content:flex-end}.swbar .bk{margin:0 4px 0 0;white-space:nowrap}.swbar .swb{float:none!important;margin:0!important}@media(max-width:560px){.swbar{grid-template-columns:auto 1fr auto;column-gap:6px}.swbar .swl{gap:6px}.swbar .swv{font-size:12px;overflow:hidden;text-overflow:ellipsis}.swbar .bk{font-size:15px;margin-right:0}}';document.head.appendChild(cs);
 fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(j){vv.textContent=(j.total||0)+' '+t('visits')}).catch(function(){});}
 })();
