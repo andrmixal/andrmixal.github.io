@@ -89,6 +89,6 @@ wm.querySelector('form').addEventListener('submit',function(e){
 var ft=document.querySelector('footer')||document.querySelector('main');
 var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'')||'index';
 fetch(API+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page})}).catch(function(){});
-if(ft){var vv=document.createElement('a');vv.className='swv';vv.href='https://site-likes.andrmixal.workers.dev/admin';vv.target='_blank';vv.rel='noopener noreferrer';vv.style.color='inherit';vv.style.textDecoration='none';ft.appendChild(vv);
+if(ft){var vv=document.createElement('a');vv.className='swv';vv.href='https://site-likes.andrmixal.workers.dev/admin';vv.target='_blank';vv.rel='noopener noreferrer';vv.style.color='inherit';vv.style.textDecoration='none';vv.style.cssFloat='right';vv.style.marginTop='0';ft.appendChild(vv);
  fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(j){vv.textContent='👁 '+(j.total||0)+' '+t('visits')}).catch(function(){});}
 })();
