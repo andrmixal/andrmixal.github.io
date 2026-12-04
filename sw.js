@@ -13,6 +13,7 @@ var T={
  sent:{uk:'Надіслано. Дякую!',en:'Sent. Thank you!',ru:'Отправлено. Спасибо!',de:'Gesendet. Danke!',tr:'Gönderildi. Teşekkürler!',fr:'Envoyé. Merci!',bg:'Изпратено. Благодаря!',pl:'Wysłano. Dziękuję!'},
  serr:{uk:'Помилка надсилання',en:'Send error',ru:'Ошибка отправки',de:'Fehler beim Senden',tr:'Gönderme hatası',fr:"Erreur d'envoi",bg:'Грешка при изпращане',pl:'Błąd wysyłania'},
  search:{uk:'Пошук по сайту',en:'Search the site',ru:'Поиск по сайту',de:'Suche auf der Website',tr:'Sitede ara',fr:'Rechercher sur le site',bg:'Търсене в сайта',pl:'Szukaj w witrynie'},
+ hint:{uk:'Без email я не зможу відповісти',en:'Without an email I cannot reply',ru:'Без email я не смогу ответить',de:'Ohne E-Mail kann ich nicht antworten',tr:'E-posta olmadan yanıt veremem',fr:'Sans e-mail, je ne peux pas répondre',bg:'Без имейл не мога да отговоря',pl:'Bez e-maila nie mogę odpowiedzieć'},
  nores:{uk:'Нічого не знайдено',en:'Nothing found',ru:'Ничего не найдено',de:'Nichts gefunden',tr:'Sonuç yok',fr:'Aucun résultat',bg:'Нищо не е намерено',pl:'Nic nie znaleziono'},
  visits:{uk:'відвідувань',en:'visits',ru:'посещений',de:'Besuche',tr:'ziyaret',fr:'visites',bg:'посещения',pl:'wizyt'}
 };
@@ -42,10 +43,11 @@ sh.addEventListener('click',function(){
 hdr.appendChild(sh);
 /* pencil */
 var pn=mk('<button class="swb" type="button" title="'+t('wtitle')+'">✏️</button>');
-addBtn(pn);
+
+hdr.insertBefore(pn, lk ? lk.nextSibling : null);
 var wm=mk('<div class="swm"><div class="box"><button class="x" type="button">×</button><h3>'+t('wtitle')+'</h3>'
  +'<form><input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off">'
- +'<input name="name" type="text" placeholder="'+t('name')+'"><input name="email" type="email" placeholder="'+t('email')+'">'
+ +'<input name="name" type="text" placeholder="'+t('name')+'"><input name="email" type="email" placeholder="'+t('email')+'"><div style="font-size:12px;color:#777;margin:-2px 0 4px">'+t('hint')+'</div>'
  +'<textarea name="msg" required placeholder="'+t('msg')+'"></textarea>'
  +'<button class="sgo" type="submit">'+t('send')+'</button> <span class="st"></span></form></div></div>');
 document.body.appendChild(wm);
@@ -58,29 +60,8 @@ wm.querySelector('form').addEventListener('submit',function(e){
  .then(function(r){return r.json()}).then(function(j){stm.textContent=j.ok?t('sent'):t('serr');if(j.ok){f.msg.value='';setTimeout(function(){wm.style.display='none';stm.textContent=''},1500);}})
  .catch(function(){stm.textContent=t('serr')});
 });
-/* search */
-var sb=mk('<button class="swb" type="button" title="'+t('search')+'">🔍</button>');
-addBtn(sb);
-var sm=mk('<div class="swm"><div class="box"><button class="x" type="button">×</button><h3>'+t('search')+'</h3>'
- +'<input type="search" placeholder="'+t('search')+'"><div class="res"></div></div></div>');
-document.body.appendChild(sm);
-var idx=null;
-function loadIdx(){if(idx)return idx;idx=fetch('/search-'+L+'.json').then(function(r){return r.json()}).catch(function(){return[]});return idx;}
-var si=sm.querySelector('input'),sr=sm.querySelector('.res');
-sb.addEventListener('click',function(){sm.style.display='block';si.focus();loadIdx();});
-sm.querySelector('.x').addEventListener('click',function(){sm.style.display='none'});
-sm.addEventListener('click',function(e){if(e.target===sm)sm.style.display='none'});
-si.addEventListener('input',function(){
- var q=si.value.trim().toLowerCase();sr.innerHTML='';if(q.length<2)return;
- loadIdx().then(function(list){
-  var terms=q.split(/\s+/),out=[];
-  for(var i=0;i<list.length&&out.length<12;i++){var it=list[i],h=(it.t+' '+it.s).toLowerCase(),ok=true;
-   for(var j=0;j<terms.length;j++)if(h.indexOf(terms[j])<0){ok=false;break}
-   if(ok)out.push(it);}
-  if(!out.length){sr.innerHTML='<div style="padding:8px 4px;color:#777">'+t('nores')+'</div>';return;}
-  out.forEach(function(it){var a=document.createElement('a');a.href=it.u;a.textContent=it.t;var d=document.createElement('div');d.textContent=it.s.slice(0,120);a.appendChild(d);sr.appendChild(a);});
- });
-});
+/* search removed by user request */
+
 /* visit counter in footer */
 var ft=document.querySelector('footer')||document.querySelector('main');
 var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'')||'index';
