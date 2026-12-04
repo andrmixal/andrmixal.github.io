@@ -48,7 +48,7 @@ var PHONE='380970121212';
 sh.addEventListener('click',function(){
  var url=location.href, e=encodeURIComponent(document.title+'\n'+url);
  var w=document.createElement('div');w.className='swm';w.style.display='block';
- w.innerHTML='<div class="bx"><div class="x">&times;</div><div class="ttl">'+t('sendme')+'</div>'
+ w.innerHTML='<div class="box"><div class="x">&times;</div><h3>'+t('sendme')+'</h3>'
   +'<div class="slinks">'
   +'<a class="sl wa" href="https://wa.me/'+PHONE+'?text='+e+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
   +'<a class="sl tg" href="https://t.me/+'+PHONE+'" target="_blank" rel="noopener noreferrer">Telegram</a>'
