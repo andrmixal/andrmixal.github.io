@@ -16,6 +16,7 @@ var T={
  search:{uk:'Пошук по сайту',en:'Search the site',ru:'Поиск по сайту',de:'Suche auf der Website',tr:'Sitede ara',fr:'Rechercher sur le site',bg:'Търсене в сайта',pl:'Szukaj w witrynie'},
  hint:{uk:'Без email я не зможу відповісти',en:'Without an email I cannot reply',ru:'Без email я не смогу ответить',de:'Ohne E-Mail kann ich nicht antworten',tr:'E-posta olmadan yanıt veremem',fr:'Sans e-mail, je ne peux pas répondre',bg:'Без имейл не мога да отговоря',pl:'Bez e-maila nie mogę odpowiedzieć'},
  nores:{uk:'Нічого не знайдено',en:'Nothing found',ru:'Ничего не найдено',de:'Nichts gefunden',tr:'Sonuç yok',fr:'Aucun résultat',bg:'Нищо не е намерено',pl:'Nic nie znaleziono'},
+ fwd:{uk:'Вперед',en:'Forward',ru:'Вперёд',de:'Vorwärts',tr:'İleri',fr:'Suivant',bg:'Напред',pl:'Dalej'},
  visits:{uk:'відвідувань',en:'visits',ru:'посещений',de:'Besuche',tr:'ziyaret',fr:'visites',bg:'посещения',pl:'wizyt'},
  sendme:{uk:'Написати мені',en:'Write to me',ru:'Написать мне',de:'Schreib mir',tr:'Bana yaz',fr:'M\'écrire',bg:'Пишете ми',pl:'Napisz do mnie'},
 };
@@ -85,11 +86,39 @@ var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/
 fetch(API+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page})}).catch(function(){});
 if(ft){
 var bks=ft.querySelectorAll('a.bk');var bk=bks.length?bks[bks.length-1]:null;
+
+var fw=mk('<button class="swb swfw" type="button" aria-label="'+t('fwd')+'" title="'+t('fwd')+'">'+shSvg.replace('width="1.15em" height="1.15em"','width="1.4em" height="1.4em"')+'</button>');
+(function(){
+var P=location.pathname,SS=window.sessionStorage;
+function g(k){try{return SS.getItem(k)}catch(e){return null}}
+function sset(k,v){try{if(v===null)SS.removeItem(k);else SS.setItem(k,v)}catch(e){}}
+function upd(){var u=g('swf:'+P);fw.disabled=!u;fw.style.opacity=u?'1':'.35';fw.style.cursor=u?'pointer':'default';fw.setAttribute('aria-disabled',u?'false':'true')}
+function track(type){
+ var last=null;try{last=JSON.parse(g('swlast')||'null')}catch(e){}
+ var st=history.state,d;
+ if((type==='back_forward'||type==='reload')&&st&&typeof st.swd==='number')d=st.swd;
+ else d=(last?last.d:0)+1;
+ if(!(st&&st.swd===d)){try{history.replaceState(Object.assign({},st&&typeof st==='object'?st:{},{swd:d}),'')}catch(e){}}
+ if(last&&last.p!==P){
+  if(type==='back_forward'){if(d<last.d)sset('swf:'+P,last.p)}
+  else if(type==='navigate')sset('swf:'+last.p,null);
+ }
+ sset('swlast',JSON.stringify({p:P,d:d}));
+ upd();
+}
+var nt=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type||'navigate';
+track(nt);
+window.addEventListener('pageshow',function(e){if(e.persisted)track('back_forward')});
+fw.addEventListener('click',function(){var u=g('swf:'+P);if(u)history.forward()});
+upd();
+})();
+var bks2=document.querySelectorAll('a.bk');
+for(var bi=0;bi<bks2.length;bi++){var ba=bks2[bi];if(ba.getAttribute('data-sw'))continue;var bl=ba.textContent.replace(/^\s*\u2190\s*/,'').trim();ba.setAttribute('data-sw','1');ba.setAttribute('aria-label',bl);ba.title=bl;ba.classList.add('swb');ba.innerHTML=shSvg.replace('width="1.15em" height="1.15em"','width="1.4em" height="1.4em"').replace('<svg ','<svg style="transform:scaleX(-1);vertical-align:-0.15em" ').replace(' style="vertical-align:-0.15em"','');}
 var bar=document.createElement('div');bar.className='swbar';
 var left=document.createElement('div');left.className='swl';
 var vv=document.createElement('a');vv.className='swv';vv.href='https://site-likes.andrmixal.workers.dev/admin';vv.style.color='inherit';vv.style.textDecoration='none';
 if(bk&&bk.parentNode){bk.parentNode.insertBefore(bar,bk);left.appendChild(bk);}else{ft.appendChild(bar);}
-bar.appendChild(left);['Andrii Mikhalov','Андрій Міхальов','Андрей Михалёв'].forEach(function(nm){for(var n=hdr.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.indexOf(nm)>-1){var i=n.nodeValue.indexOf(nm);var after=n.splitText(i+nm.length);var mid=n.splitText(i);var sp=document.createElement('a');sp.href='#';sp.setAttribute('role','button');sp.title=t('wtitle');sp.textContent=nm;sp.style.cssText='color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer';sp.addEventListener('click',function(e){e.preventDefault();sh.click()});var wr=document.createElement('span');hdr.replaceChild(wr,mid);wr.appendChild(sp);wr.appendChild(after);break;}}});bar.appendChild(vv);var rt=document.createElement('div');rt.className='swr';rt.appendChild(sh);bar.appendChild(rt);
-var cs=document.createElement('style');cs.textContent='@media(max-width:700px){header .dlb{float:right}header #nv{clear:both}}.swbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px}.swbar .swl{display:flex;align-items:center;gap:8px;grid-column:1}.swbar .swv{grid-column:2;margin:0;text-align:center;white-space:nowrap;font-size:13px}.swbar .swr{grid-column:3;display:flex;justify-content:flex-end}.swbar .bk{margin:0 4px 0 0;white-space:nowrap}.swbar .swb{float:none!important;margin:0!important}@media(max-width:560px){.swbar{grid-template-columns:auto 1fr auto;column-gap:6px}.swbar .swl{gap:6px}.swbar .swv{font-size:12px;overflow:hidden;text-overflow:ellipsis}.swbar .bk{font-size:15px;margin-right:0}}';document.head.appendChild(cs);
+bar.appendChild(left);['Andrii Mikhalov','Андрій Міхальов','Андрей Михалёв'].forEach(function(nm){for(var n=hdr.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.indexOf(nm)>-1){var i=n.nodeValue.indexOf(nm);var after=n.splitText(i+nm.length);var mid=n.splitText(i);var sp=document.createElement('a');sp.href='#';sp.setAttribute('role','button');sp.title=t('wtitle');sp.textContent=nm;sp.style.cssText='color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer';sp.addEventListener('click',function(e){e.preventDefault();sh.click()});var wr=document.createElement('span');hdr.replaceChild(wr,mid);wr.appendChild(sp);wr.appendChild(after);break;}}});bar.appendChild(vv);var rt=document.createElement('div');rt.className='swr';rt.appendChild(fw);bar.appendChild(rt);
+var cs=document.createElement('style');cs.textContent='@media(max-width:700px){header .dlb{float:right}header #nv{clear:both}}.swbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px}.swbar .swl{display:flex;align-items:center;gap:8px;grid-column:1}.swbar .swv{grid-column:2;margin:0;text-align:center;white-space:nowrap;font-size:13px}.swbar .swr{grid-column:3;display:flex;justify-content:flex-end}.swbar .bk{margin:0 4px 0 0;white-space:nowrap}a.bk.swb{margin:6px 0}.swbar a.bk.swb{margin:0}.swb:disabled{background:#fff}.swbar .swb{float:none!important;margin:0!important}@media(max-width:560px){.swbar{grid-template-columns:auto 1fr auto;column-gap:6px}.swbar .swl{gap:6px}.swbar .swv{font-size:12px;overflow:hidden;text-overflow:ellipsis}.swbar .bk{font-size:15px;margin-right:0}}';document.head.appendChild(cs);
 fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(j){vv.textContent=(j.total||0)+' '+t('visits')}).catch(function(){});}
 })();
