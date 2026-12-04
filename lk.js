@@ -21,9 +21,9 @@ try{var v=localStorage.getItem(KEY); if(v==='up'||v==='down')cur=v;}catch(e){}
 show();
 fetch(API+'/api/counts?pages='+encodeURIComponent(page)).then(function(r){return r.json()}).then(function(m){counts(m[page]||{up:0,down:0})}).catch(function(){});
 function send(clicked){
-  if(cur===clicked)return;
+  var desired=(cur===clicked)?'none':clicked;
   up.disabled=dn.disabled=true;
-  fetch(API+'/api/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page,vote:clicked,prev:cur})})
+  fetch(API+'/api/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page,vote:desired,prev:cur})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
   .then(function(x){
     if(x.ok&&typeof x.j.up==='number'){counts(x.j);cur=x.j.vote||null;save();}
