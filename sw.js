@@ -7,12 +7,7 @@ var T={
  copied:{uk:'Посилання скопійовано',en:'Link copied',ru:'Ссылка скопирована',de:'Link kopiert',tr:'Bağlantı kopyalandı',fr:'Lien copié',bg:'Връзката е копирана',pl:'Link skopiowany'},
  wtitle:{uk:'Написати мені',en:'Write to me',ru:'Написать мне',de:'Schreiben Sie mir',tr:'Bana yazın',fr:'Écrivez-moi',bg:'Пишете ми',pl:'Napisz do mnie'},
  name:{uk:"Ім'я (необов'язково)",en:'Name (optional)',ru:'Имя (необязательно)',de:'Name (optional)',tr:'Ad (isteğe bağlı)',fr:'Nom (facultatif)',bg:'Име (незадължително)',pl:'Imię (opcjonalnie)'},
- email:{uk:'Email, якщо хочеш відповідь',en:'Email if you want a reply',ru:'Email, если хочешь ответ',de:'E-Mail, falls du eine Antwort möchtest',tr:'Yanıt istersen e-posta',fr:'E-mail si tu veux une réponse',bg:'Имейл, ако искаш отговор',pl:'E-mail, jeśli chcesz odpowiedź'},
- msg:{uk:'Лист',en:'Letter',ru:'Письмо',de:'Brief',tr:'Mektup',fr:'Lettre',bg:'Писмо',pl:'List'},
  close:{uk:'Закрити',en:'Close',ru:'Закрыть',de:'Schließen',tr:'Kapat',fr:'Fermer',bg:'Затвори',pl:'Zamknij'},
- send:{uk:'Надіслати',en:'Send',ru:'Отправить',de:'Senden',tr:'Gönder',fr:'Envoyer',bg:'Изпрати',pl:'Wyślij'},
- sent:{uk:'Надіслано. Дякую!',en:'Sent. Thank you!',ru:'Отправлено. Спасибо!',de:'Gesendet. Danke!',tr:'Gönderildi. Teşekkürler!',fr:'Envoyé. Merci!',bg:'Изпратено. Благодаря!',pl:'Wysłano. Dziękuję!'},
- serr:{uk:'Помилка надсилання',en:'Send error',ru:'Ошибка отправки',de:'Fehler beim Senden',tr:'Gönderme hatası',fr:"Erreur d'envoi",bg:'Грешка при изпращане',pl:'Błąd wysyłania'},
  search:{uk:'Пошук по сайту',en:'Search the site',ru:'Поиск по сайту',de:'Suche auf der Website',tr:'Sitede ara',fr:'Rechercher sur le site',bg:'Търсене в сайта',pl:'Szukaj w witrynie'},
  hint:{uk:'Без email я не зможу відповісти',en:'Without an email I cannot reply',ru:'Без email я не смогу ответить',de:'Ohne E-Mail kann ich nicht antworten',tr:'E-posta olmadan yanıt veremem',fr:'Sans e-mail, je ne peux pas répondre',bg:'Без имейл не мога да отговоря',pl:'Bez e-maila nie mogę odpowiedzieć'},
  nores:{uk:'Нічого не знайдено',en:'Nothing found',ru:'Ничего не найдено',de:'Nichts gefunden',tr:'Sonuç yok',fr:'Aucun résultat',bg:'Нищо не е намерено',pl:'Nic nie znaleziono'},
@@ -58,25 +53,6 @@ sh.addEventListener('click',function(){
  document.body.appendChild(w);
  w.querySelector('.x').addEventListener('click',function(){w.remove()});
  w.addEventListener('click',function(ev){if(ev.target===w)w.remove()});
-});
-/* pencil */
-var pn=mk('<button class="swb" type="button" title="'+t('wtitle')+'">✏️</button>');
-
-var wm=mk('<div class="swm"><div class="box"><button class="x" type="button">×</button><h3>'+t('wtitle')+'</h3>'
- +'<form><input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off">'
- +'<input name="email" type="email" placeholder="'+t('email')+'">'
- +'<textarea name="msg" required placeholder="'+t('msg')+'"></textarea>'
- +'<button class="sgo" type="submit">'+t('send')+'</button> <button class="scl" type="button" style="font:inherit;padding:8px 18px;border:1px solid #cfd6dd;border-radius:8px;background:#fff;color:#1d1d1f;cursor:pointer">'+t('close')+'</button> <span class="st"></span></form></div></div>');
-document.body.appendChild(wm);
-pn.addEventListener('click',function(){wm.style.display='block'});
-wm.querySelector('.x').addEventListener('click',function(){wm.style.display='none'});
-wm.querySelector('.scl').addEventListener('click',function(){wm.style.display='none'});
-wm.addEventListener('click',function(e){if(e.target===wm)wm.style.display='none'});
-wm.querySelector('form').addEventListener('submit',function(e){
- e.preventDefault();var f=e.target,stm=f.querySelector('.st');stm.textContent='…';
- fetch(API+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,email:f.email.value,msg:f.msg.value,hp:f.hp.value,page:location.pathname})})
- .then(function(r){return r.json()}).then(function(j){stm.textContent=j.ok?t('sent'):t('serr');if(j.ok){f.msg.value='';setTimeout(function(){wm.style.display='none';stm.textContent=''},1500);}})
- .catch(function(){stm.textContent=t('serr')});
 });
 /* search removed by user request */
 
