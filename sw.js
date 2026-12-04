@@ -8,7 +8,8 @@ var T={
  wtitle:{uk:'Написати мені',en:'Write to me',ru:'Написать мне',de:'Schreiben Sie mir',tr:'Bana yazın',fr:'Écrivez-moi',bg:'Пишете ми',pl:'Napisz do mnie'},
  name:{uk:"Ім'я (необов'язково)",en:'Name (optional)',ru:'Имя (необязательно)',de:'Name (optional)',tr:'Ad (isteğe bağlı)',fr:'Nom (facultatif)',bg:'Име (незадължително)',pl:'Imię (opcjonalnie)'},
  email:{uk:'Email, якщо хочеш відповідь',en:'Email if you want a reply',ru:'Email, если хочешь ответ',de:'E-Mail, falls du eine Antwort möchtest',tr:'Yanıt istersen e-posta',fr:'E-mail si tu veux une réponse',bg:'Имейл, ако искаш отговор',pl:'E-mail, jeśli chcesz odpowiedź'},
- msg:{uk:'Повідомлення',en:'Message',ru:'Сообщение',de:'Nachricht',tr:'Mesaj',fr:'Message',bg:'Съобщение',pl:'Wiadomość'},
+ msg:{uk:'Лист',en:'Letter',ru:'Письмо',de:'Brief',tr:'Mektup',fr:'Lettre',bg:'Писмо',pl:'List'},
+ close:{uk:'Закрити',en:'Close',ru:'Закрыть',de:'Schließen',tr:'Kapat',fr:'Fermer',bg:'Затвори',pl:'Zamknij'},
  send:{uk:'Надіслати',en:'Send',ru:'Отправить',de:'Senden',tr:'Gönder',fr:'Envoyer',bg:'Изпрати',pl:'Wyślij'},
  sent:{uk:'Надіслано. Дякую!',en:'Sent. Thank you!',ru:'Отправлено. Спасибо!',de:'Gesendet. Danke!',tr:'Gönderildi. Teşekkürler!',fr:'Envoyé. Merci!',bg:'Изпратено. Благодаря!',pl:'Wysłano. Dziękuję!'},
  serr:{uk:'Помилка надсилання',en:'Send error',ru:'Ошибка отправки',de:'Fehler beim Senden',tr:'Gönderme hatası',fr:"Erreur d'envoi",bg:'Грешка при изпращане',pl:'Błąd wysyłania'},
@@ -23,7 +24,7 @@ var css='.swb{display:inline-flex;align-items:center;justify-content:center;gap:
 +'.swm{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:none;font-family:system-ui,Arial,sans-serif}'
 +'.swm .box{position:absolute;left:0;right:0;top:8vh;margin:auto;max-width:430px;background:#fff;border-radius:12px;padding:18px;box-sizing:border-box}'
 +'.swm h3{margin:0 0 10px;font-size:18px}.swm input,.swm textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:6px 0;border:1px solid #cfd6dd;border-radius:8px}'
-+'.swm textarea{min-height:110px}.swm button.sgo{font:inherit;font-weight:600;padding:8px 18px;border:1px solid #0b57d0;border-radius:8px;background:#0b57d0;color:#fff;cursor:pointer}'
++'.swm textarea{min-height:40vh}.swm button.sgo{font:inherit;font-weight:600;padding:8px 18px;border:1px solid #0b57d0;border-radius:8px;background:#0b57d0;color:#fff;cursor:pointer}'
 +'.swm .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;cursor:pointer;color:#666}'
 +'.swm .hp{position:absolute;left:-9999px}.swm .res a{display:block;padding:7px 4px;border-bottom:1px solid #eee;color:#0b57d0;text-decoration:none}'
 +'.swm .res a:hover{background:#f3f5f7}.swm .res div{font-size:13px;color:#555}'
@@ -49,10 +50,11 @@ var wm=mk('<div class="swm"><div class="box"><button class="x" type="button">×<
  +'<form><input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off">'
  +'<input name="email" type="email" placeholder="'+t('email')+'">'
  +'<textarea name="msg" required placeholder="'+t('msg')+'"></textarea>'
- +'<button class="sgo" type="submit">'+t('send')+'</button> <span class="st"></span></form></div></div>');
+ +'<button class="sgo" type="submit">'+t('send')+'</button> <button class="scl" type="button" style="font:inherit;padding:8px 18px;border:1px solid #cfd6dd;border-radius:8px;background:#fff;color:#1d1d1f;cursor:pointer">'+t('close')+'</button> <span class="st"></span></form></div></div>');
 document.body.appendChild(wm);
 pn.addEventListener('click',function(){wm.style.display='block'});
 wm.querySelector('.x').addEventListener('click',function(){wm.style.display='none'});
+wm.querySelector('.scl').addEventListener('click',function(){wm.style.display='none'});
 wm.addEventListener('click',function(e){if(e.target===wm)wm.style.display='none'});
 wm.querySelector('form').addEventListener('submit',function(e){
  e.preventDefault();var f=e.target,stm=f.querySelector('.st');stm.textContent='…';
