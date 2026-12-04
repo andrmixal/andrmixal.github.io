@@ -73,7 +73,7 @@ sm.addEventListener('click',function(e){if(e.target===sm)sm.style.display='none'
 si.addEventListener('input',function(){
  var q=si.value.trim().toLowerCase();sr.innerHTML='';if(q.length<2)return;
  loadIdx().then(function(list){
-  var terms=q.split(/\\s+/),out=[];
+  var terms=q.split(/\s+/),out=[];
   for(var i=0;i<list.length&&out.length<12;i++){var it=list[i],h=(it.t+' '+it.s).toLowerCase(),ok=true;
    for(var j=0;j<terms.length;j++)if(h.indexOf(terms[j])<0){ok=false;break}
    if(ok)out.push(it);}
@@ -83,7 +83,7 @@ si.addEventListener('input',function(){
 });
 /* visit counter in footer */
 var ft=document.querySelector('footer');
-var page=location.pathname.replace(/^\\//,'').replace(/\\.html$/,'').replace(/\\/$/,'')||'index';
+var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'')||'index';
 fetch(API+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:page})}).catch(function(){});
 if(ft){var vv=document.createElement('div');vv.className='swv';ft.appendChild(vv);
  fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(j){vv.textContent='👁 '+(j.total||0)+' '+t('visits')}).catch(function(){});}
