@@ -13,6 +13,11 @@ var st=document.createElement('style'); st.textContent=css; document.head.append
 var d=document.getElementById('lk'); if(!d)return;
 var page=d.getAttribute('data-page'); if(!page)return;
 var up=d.querySelector('.lk-up'), dn=d.querySelector('.lk-down');
+/* long-press (3s) on heart opens the journal */
+if(up){var lpt=null,lpf=false;
+up.addEventListener('pointerdown',function(){lpf=false;lpt=setTimeout(function(){lpf=true;location.href='https://site-likes.andrmixal.workers.dev/admin';},3000);});
+['pointerup','pointerleave','pointercancel'].forEach(function(ev){up.addEventListener(ev,function(){if(lpt){clearTimeout(lpt);lpt=null;}});});
+up.addEventListener('click',function(e){if(lpf){e.stopImmediatePropagation();e.preventDefault();lpf=false;}},true);}
 if(!up||!dn)return;
 var KEY='lk:'+page, cur=null;
 function counts(c){up.querySelector('span').textContent=c.up;dn.querySelector('span').textContent=c.down;}
