@@ -17,8 +17,7 @@ var T={
  hint:{uk:'Без email я не зможу відповісти',en:'Without an email I cannot reply',ru:'Без email я не смогу ответить',de:'Ohne E-Mail kann ich nicht antworten',tr:'E-posta olmadan yanıt veremem',fr:'Sans e-mail, je ne peux pas répondre',bg:'Без имейл не мога да отговоря',pl:'Bez e-maila nie mogę odpowiedzieć'},
  nores:{uk:'Нічого не знайдено',en:'Nothing found',ru:'Ничего не найдено',de:'Nichts gefunden',tr:'Sonuç yok',fr:'Aucun résultat',bg:'Нищо не е намерено',pl:'Nic nie znaleziono'},
  visits:{uk:'відвідувань',en:'visits',ru:'посещений',de:'Besuche',tr:'ziyaret',fr:'visites',bg:'посещения',pl:'wizyt'},
- sendme:{uk:'Надіслати мені',en:'Send to me',ru:'Отправить мне',de:'An mich senden',tr:'Bana gönder',fr:"M'envoyer",bg:'Изпратете ми',pl:'Wyślij do mnie'},
- sendnote:{uk:'Для Telegram і Viber повідомлення скопійовано — вставте його в чат',en:'For Telegram and Viber the message is copied — paste it into the chat',ru:'Для Telegram и Viber сообщение скопировано — вставьте его в чат',de:'Für Telegram und Viber wurde die Nachricht kopiert — im Chat einfügen',tr:'Telegram ve Viber için mesaj kopyalandı — sohbete yapıştırın',fr:'Pour Telegram et Viber, le message est copié — collez-le dans le chat',bg:'За Telegram и Viber съобщението е копирано — поставете го в чата',pl:'Dla Telegrama i Vibera wiadomość została skopiowana — wklej ją w czacie'}
+ sendme:{uk:'Написати мені',en:'Write to me',ru:'Написать мне',de:'Schreib mir',tr:'Bana yaz',fr:'M\'écrire',bg:'Пишете ми',pl:'Napisz do mnie'},
 };
 function t(k){return (T[k]&&T[k][L])||T[k]['uk']}
 var css='.swb{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;height:32px;min-width:44px;box-sizing:border-box;border:1px solid #cfd6dd;border-radius:999px;background:#fff;color:#1d1d1f;font:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;text-decoration:none;flex:none}'
@@ -54,12 +53,8 @@ sh.addEventListener('click',function(){
   +'<a class="sl tg" href="https://t.me/+'+PHONE+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M21 4L3 11l5 1.8L10 19l3-3 4.5 3.3L21 4z" fill="#fff" stroke="none"/><path d="M8 12.8L18 7l-7.5 7.5" stroke="#2AABEE" stroke-width="1.4"/></svg>Telegram</a>'
   +'<a class="sl vb" href="viber://chat?number=%2B'+PHONE+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M12 3C7 3 4 5.5 4 10c0 2.5 1 4.3 2.5 5.4V20l3-2.2c.8.2 1.6.3 2.5.3 5 0 8-2.5 8-8S17 3 12 3z"/><path d="M9.2 8c.3 2.5 2.5 5 5.4 6 .6.2 1.2-.2 1.4-.8l.2-.8-2-1-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-1-2-.8.2c-.5.2-.7.8-.5 1.4z" fill="#fff" stroke="none"/></svg>Viber</a>'
   +'<a class="sl em" href="mailto:andrmixal@gmail.com?body='+encodeURIComponent('🐝')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="margin-right:8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>Email</a></div>'
-  +'<div class="sn">'+t('sendnote')+'</div></div>';
+  +'</div>';
  document.body.appendChild(w);
- var copied=false;
- function cp(){if(copied)return;copied=true;if(navigator.clipboard)navigator.clipboard.writeText('🐝').catch(function(){});}
- w.querySelector('.tg').addEventListener('click',cp);
- w.querySelector('.vb').addEventListener('click',cp);
  w.querySelector('.x').addEventListener('click',function(){w.remove()});
  w.addEventListener('click',function(ev){if(ev.target===w)w.remove()});
 });
