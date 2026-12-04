@@ -32,8 +32,8 @@ var css='.swb{display:inline-flex;align-items:center;justify-content:center;gap:
 +'.swm .res a:hover{background:#f3f5f7}.swm .res div{font-size:13px;color:#555}'
 +'.swv{font-size:13px;color:#777;margin-top:10px}'
 +'.slinks{display:flex;flex-direction:column;gap:8px;margin-top:12px}'
-+'.slinks .sl{display:block;text-align:center;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:600;color:#fff;text-decoration:none}'
-+'.slinks .wa{background:#25D366;color:#083}'
++'.slinks .sl{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:600;color:#fff;text-decoration:none}'
++'.slinks .wa{background:#25D366}'
 +'.slinks .wa{color:#fff}.slinks .tg{background:#2AABEE}.slinks .vb{background:#7360f2}'
 +'.sn{font-size:12px;color:#777;margin-top:10px;line-height:1.4}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -50,9 +50,9 @@ sh.addEventListener('click',function(){
  var w=document.createElement('div');w.className='swm';w.style.display='block';
  w.innerHTML='<div class="box"><div class="x">&times;</div><h3>'+t('sendme')+'</h3>'
   +'<div class="slinks">'
-  +'<a class="sl wa" href="https://wa.me/'+PHONE+'?text='+e+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
-  +'<a class="sl tg" href="https://t.me/+'+PHONE+'" target="_blank" rel="noopener noreferrer">Telegram</a>'
-  +'<a class="sl vb" href="viber://chat?number=%2B'+PHONE+'">Viber</a></div>'
+  +'<a class="sl wa" href="https://wa.me/'+PHONE+'?text='+e+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9.2 8c.3 2.5 2.5 5 5.4 6 .6.2 1.2-.2 1.4-.8l.2-.8-2-1-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-1-2-.8.2c-.5.2-.7.8-.5 1.4z" fill="#fff" stroke="none"/></svg>WhatsApp</a>'
+  +'<a class="sl tg" href="https://t.me/+'+PHONE+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M21 4L3 11l5 1.8L10 19l3-3 4.5 3.3L21 4z" fill="#fff" stroke="none"/><path d="M8 12.8L18 7l-7.5 7.5" stroke="#2AABEE" stroke-width="1.4"/></svg>Telegram</a>'
+  +'<a class="sl vb" href="viber://chat?number=%2B'+PHONE+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M12 3C7 3 4 5.5 4 10c0 2.5 1 4.3 2.5 5.4V20l3-2.2c.8.2 1.6.3 2.5.3 5 0 8-2.5 8-8S17 3 12 3z"/><path d="M9.2 8c.3 2.5 2.5 5 5.4 6 .6.2 1.2-.2 1.4-.8l.2-.8-2-1-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-1-2-.8.2c-.5.2-.7.8-.5 1.4z" fill="#fff" stroke="none"/></svg>Viber</a></div>'
   +'<div class="sn">'+t('sendnote')+'</div></div>';
  document.body.appendChild(w);
  var copied=false;
