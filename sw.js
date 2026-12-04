@@ -35,11 +35,12 @@ var hdr=document.querySelector('header .t'); if(!hdr)return;
 var lk=document.getElementById('lk');
 function addBtn(el){ if(lk) hdr.insertBefore(el,lk); else hdr.appendChild(el); }
 /* share */
-var sh=mk('<button class="swb" type="button" title="'+t('share')+'">➤</button>');
+var shSvg='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em"><path d="M13 5.5l7 6.5-7 6.5v-4.2c-5.2 0-8.6 1.7-10.5 5.2 0-6 3.4-9.9 10.5-10.4V5.5z"/></svg>';
+var sh=mk('<button class="swb" type="button" title="'+t('share')+'">'+shSvg+'</button>');
 sh.addEventListener('click',function(){
  var data={title:document.title,url:location.href};
  if(navigator.share){navigator.share(data).catch(function(){});}
- else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=sh.textContent;sh.textContent='✓';sh.title=t('copied');setTimeout(function(){sh.textContent=o;sh.title=t('share')},1800);});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=sh.innerHTML;sh.innerHTML='✓';sh.title=t('copied');setTimeout(function(){sh.innerHTML=o;sh.title=t('share')},1800);});}
 });
 hdr.appendChild(sh);
 /* pencil */
