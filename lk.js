@@ -8,5 +8,6 @@ var css='#lk{display:flex;gap:10px;margin:18px 0 4px;align-items:center}'
 +'#lk .lk:disabled{cursor:default;opacity:.7}'
 +'#lk .lk span{font-variant-numeric:tabular-nums}';
 css+='header .t{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}header .t #lk{margin:0 0 0 auto;gap:10px;flex:none}header .t #lk .lk{padding:0 12px;height:32px;min-width:44px;box-sizing:border-box;font-size:14px;gap:5px;justify-content:center}header .t .lg{flex:none}header .t{white-space:nowrap}@media(max-width:480px){header .t{font-size:14px;gap:8px}header .t .lg{height:24px!important;margin-right:5px!important}header .t #lk{gap:8px}header .t #lk .lk{padding:0 8px;height:26px;min-width:36px;font-size:12px;gap:3px;justify-content:center}}';
+css+='header .t a.hc{margin-left:auto!important;flex:none}';
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
