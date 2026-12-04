@@ -7,6 +7,7 @@ var css='#lk{display:flex;gap:10px;margin:18px 0 4px;align-items:center}'
 +'#lk .lk.on{border-color:#0b57d0;background:#e3f0ff}'
 +'#lk .lk:disabled{cursor:default;opacity:.7}'
 +'#lk .lk span{font-variant-numeric:tabular-nums}';
+css+='header .t{display:flex;align-items:center;flex-wrap:nowrap;gap:0}header .t #lk{margin:0 0 0 auto;gap:6px;flex:none}header .t #lk .lk{padding:3px 9px;font-size:14px;gap:4px}header .t .lg{flex:none}@media(max-width:420px){header .t{font-size:16px}header .t #lk{gap:4px}header .t #lk .lk{padding:2px 7px;font-size:13px}}';
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 var d=document.getElementById('lk'); if(!d)return;
 var page=d.getAttribute('data-page'); if(!page)return;
