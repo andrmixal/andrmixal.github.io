@@ -54,7 +54,15 @@ document.getElementById('dl').href=url;
 var rdone=false;
 document.getElementById('pr').onclick=function(){if(rdone){window.print();}};
 var bk=document.getElementById('bk');
-bk.onclick=function(e){if(document.referrer&&document.referrer.indexOf(location.origin)===0){e.preventDefault();history.back();}else{bk.href='/'+lang+'/access.html';}};
+var back='/'+lang+'/index.html';
+var ml=f.match(/^letters\/files\/(\d+)\//);
+var mr=f.match(/^replies\/files\/(reply-\d+)\.pdf$/);
+if(ml){back='/'+lang+'/letter-'+ml[1]+'.html';}
+else if(mr){back='/'+lang+'/'+mr[1]+'.html';}
+else if(f.indexOf('files/blind/')===0){back='/'+lang+'/blind.html';}
+else if(f.indexOf('files/')===0){back='/'+lang+'/documents.html';}
+bk.href=back;
+bk.onclick=function(e){if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){e.preventDefault();history.back();}};
 var doc=document.getElementById('doc');
 async function render(){
   var pdf=await pdfjsLib.getDocument(url).promise;
