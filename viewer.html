@@ -50,7 +50,17 @@ var st=document.getElementById('st');st.textContent=L[lang][3];
 var url='/'+f;
 var name=f.split('/').pop();
 document.title=name;
-document.getElementById('dl').href=url;
+var dl=document.getElementById('dl');
+dl.href=url;dl.setAttribute('download',name);
+dl.onclick=function(e){
+  e.preventDefault();
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+    var u=URL.createObjectURL(b);
+    var a=document.createElement('a');a.href=u;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u);},4000);
+  }).catch(function(){location.href=url;});
+};
 var rdone=false;
 document.getElementById('pr').onclick=function(){if(rdone){window.print();}};
 var bk=document.getElementById('bk');
