@@ -38,6 +38,15 @@ dl.onclick=async function(e){
     var w2=window.open(url,'_blank');if(!w2)location.href=url;
   }
 };
+var CT={en:["Copy link","Copied"],uk:["Копіювати посилання","Скопійовано"],ru:["Копировать ссылку","Скопировано"],de:["Link kopieren","Kopiert"],tr:["Bağlantıyı kopyala","Kopyalandı"],fr:["Copier le lien","Copié"],bg:["Копиране на връзката","Копирано"],pl:["Kopiuj link","Skopiowano"],zh:["复制链接","已复制"]};
+var cb=document.getElementById('cp'),cl=document.getElementById('lcp');
+cl.textContent=CT[lang][0];
+cb.onclick=function(){
+  var n=location.origin+encodeURI(url);
+  function ok(){cl.textContent=CT[lang][1];setTimeout(function(){cl.textContent=CT[lang][0];},1500);}
+  function fb(){var t=document.createElement('textarea');t.value=n;t.setAttribute('readonly','');t.style.position='fixed';t.style.top='0';t.style.left='0';t.style.fontSize='16px';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,n.length);try{document.execCommand('copy');}catch(x){}document.body.removeChild(t);ok();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(ok,fb);}else{fb();}
+};
 var rdone=false;
 document.getElementById('pr').onclick=function(){if(rdone){window.print();}};
 var bk=document.getElementById('bk');
