@@ -68,9 +68,9 @@ li{margin:.4em 0}.f{display:flex;justify-content:space-between;gap:12px;border-b
 <p>Documents and letters: sections <a href="documents.html">"Documents"</a>, <a href="documents.html">"Letters"</a>, <a href="access.html">"Resolution 1079"</a></p>
 </main><footer></footer><script>(function(){var b=document.querySelector(".mb"),n=document.getElementById("nv");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)})})()</script><script id="lbjs">(function(){
 var IMG=/\.(jpe?g|png|bmp|gif|webp)(\?.*)?$/i;
-var T={en:["Back","Download","Print"],uk:["Назад","Скачати","Друкувати"],ru:["Назад","Скачать","Распечатать"],de:["Zurück","Herunterladen","Drucken"],tr:["Geri","İndir","Yazdır"],fr:["Retour","Télécharger","Imprimer"],bg:["Назад","Изтегляне","Печат"],pl:["Wstecz","Pobierz","Drukuj"]};
+var T={en:["Back","Download","Print"],uk:["Назад","Скачати","Друкувати"],ru:["Назад","Скачать","Распечатать"],de:["Zurück","Herunterladen","Drucken"],tr:["Geri","İndir","Yazdır"],fr:["Retour","Télécharger","Imprimer"],bg:["Назад","Изтегляне","Печат"],pl:["Wstecz","Pobierz","Drukuj"],zh:["返回","下载","打印"],ja:["戻る","ダウンロード","印刷"]};
 var lg=(document.documentElement.lang||'').slice(0,2);
-if(!T[lg]){var pm=location.pathname.match(/\/(ru|uk|en|de|tr|fr|bg|pl)\//);lg=pm?pm[1]:'ru';}
+if(!T[lg]){var pm=location.pathname.match(/\/(ru|uk|en|de|tr|fr|bg|pl|zh|ja)\//);lg=pm?pm[1]:'ru';}
 var L=T[lg];
 var main=document.querySelector('main')||document.body;
 var nodes=main.querySelectorAll('h2,a[href]'),sec=0,groups={};
@@ -82,7 +82,7 @@ nodes.forEach(function(n){
  n._g=g;n._i=g.length;g.push(n);
  n.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(n._g,n._i);});
 });
-var ov,im,dl,cnt,G,I,sx=0,sy=0;
+var ov,im,dl,cnt,G,I,sx=0,sy=0,ps=false;
 function build(){
  var st=document.createElement('style');
  st.textContent='.lbov{position:fixed;inset:0;z-index:9990;display:none;flex-direction:column;background:#e8e8ea;font-family:system-ui,Arial,sans-serif}.lbov .bar{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;padding:6px 8px;background:#f5f5f7;border-bottom:1px solid #ddd;flex:none}.lbov .sp{flex:1}.lbov .btn{display:inline-block;font:600 14px/30px system-ui,Arial,sans-serif;height:32px;padding:0 10px;box-sizing:border-box;border-radius:6px;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid #4a6ea6;margin:0}.lbov .btn.p{background:#4a6ea6;color:#fff}.lbov .btn.s{background:#fff;color:#0b57d0}.lbov .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 20px;text-align:center}.lbov img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}.lbov .nv{display:none;justify-content:center;align-items:center;gap:14px;padding:10px 0 0;color:#444;font-size:14px}.lbov .nv button{font:600 14px system-ui,Arial,sans-serif;height:32px;min-width:44px;border-radius:6px;border:1px solid #4a6ea6;background:#fff;color:#0b57d0}@media print{body>*:not(.lbov){display:none!important}body{overflow:visible!important;background:#fff!important}.lbov{position:static!important;display:block!important;background:#fff!important}.lbov .bar,.lbov .nv{display:none!important}.lbov .sc{overflow:visible;padding:0}.lbov img{box-shadow:none;max-width:100%;page-break-inside:avoid}}';
@@ -105,8 +105,8 @@ function build(){
 }
 function show(){var a=G[I];im.src=a.href;dl.href=a.href;dl.setAttribute('download',decodeURIComponent(a.href.split('/').pop().split('?')[0]));
  var nv=ov.querySelector('.nv');nv.style.display=G.length>1?'flex':'none';cnt.textContent=(I+1)+' / '+G.length;ov.querySelector('.sc').scrollTop=0;}
-function open(g,i){if(!ov)build();G=g;I=i;ov.style.display='flex';document.body.style.overflow='hidden';show();}
+function open(g,i){if(!ov)build();G=g;I=i;ov.style.display='flex';document.body.style.overflow='hidden';show();if(!ps){ps=true;history.pushState({lbov:1},'');}}
 function go(d){I=(I+d+G.length)%G.length;show();}
-function close(){ov.style.display='none';im.removeAttribute('src');document.body.style.overflow='';}
+function hide(){ov.style.display='none';im.removeAttribute('src');document.body.style.overflow='';}function close(){if(ps){ps=false;history.back();}hide();}window.addEventListener('popstate',function(){if(ps){ps=false;hide();}});
 })();
-</script><script id="bkjs">(function(){var L={en:"Back",uk:"Назад",ru:"Назад",de:"Zurück",tr:"Geri",fr:"Retour",bg:"Назад",pl:"Wstecz"};function seg(u){return u.split("?")[0].split("#")[0].split("/").pop()}var cur=seg(location.href),pm=location.pathname.match(/\/(en|uk|ru|de|tr|fr|bg|pl)\//);document.querySelectorAll("a.bk").forEach(function(a){var r=document.referrer,ok=false,m=null;if(r&&r.indexOf(location.origin)===0&&history.length>1){ok=seg(r)!==cur;m=r.match(/\/(en|uk|ru|de|tr|fr|bg|pl)\/[^\/]*$/)}if(a.hasAttribute("data-auto")&&m)a.textContent="\u2190 "+L[m[1]];if(ok){a.addEventListener("click",function(e){e.preventDefault();history.back()})}else{var lg=pm?pm[1]:((a.getAttribute("href").match(/\.\.\/(en|uk|ru|de|tr|fr|bg|pl)\//)||[])[1]||"en");a.setAttribute("href",(pm?"":"../"+lg+"/")+"index.html")}})})()</script><script src="../nav-pdf.js" defer></script><script src="/lk.js?v=26" defer></script><script src="/sw.js?v=53" defer></script></body></html>
+</script><script id="bkjs">(function(){var L={en:"Back",uk:"Назад",ru:"Назад",de:"Zurück",tr:"Geri",fr:"Retour",bg:"Назад",pl:"Wstecz",zh:"返回",ja:"戻る"};function seg(u){return u.split("?")[0].split("#")[0].split("/").pop()}var cur=seg(location.href),pm=location.pathname.match(/\/(en|uk|ru|de|tr|fr|bg|pl|zh|ja)\//);document.querySelectorAll("a.bk").forEach(function(a){var r=document.referrer,ok=false,m=null;if(r&&r.indexOf(location.origin)===0&&history.length>1){ok=seg(r)!==cur;m=r.match(/\/(en|uk|ru|de|tr|fr|bg|pl|zh|ja)\/[^\/]*$/)}if(a.hasAttribute("data-auto")&&m)a.textContent="\u2190 "+L[m[1]];if(ok){a.addEventListener("click",function(e){e.preventDefault();history.back()})}else{var lg=pm?pm[1]:((a.getAttribute("href").match(/\.\.\/(en|uk|ru|de|tr|fr|bg|pl|zh|ja)\//)||[])[1]||"en");a.setAttribute("href",(pm?"":"../"+lg+"/")+"index.html")}})})()</script><script src="../nav-pdf.js" defer></script><script src="/lk.js?v=26" defer></script><script src="/sw.js?v=53" defer></script></body></html>
