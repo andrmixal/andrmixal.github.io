@@ -14,3 +14,69 @@ css+='.hb{display:inline-block;box-sizing:border-box;width:40px;height:40px;padd
 css+='header .t a.hc{margin-left:auto!important;flex:none}';
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
+
+/* external links: modal viewer with top bar (same look as the PDF viewer) */
+(function(){
+var NOFRAME={'youtu.be':1,'www.youtube.com':1,'youtube.com':1,'m.youtube.com':1,'www.klinikum-hochsauerland.de':1,'lnkd.in':1,'www.linkedin.com':1,'linkedin.com':1,'www.facebook.com':1,'facebook.com':1,'m.facebook.com':1,'www.swisstransfer.com':1,'swisstransfer.com':1,'t.me':1,'nszu.gov.ua':1,'www.nszu.gov.ua':1,'esu.com.ua':1,'www.medevac-ukraine.com':1,'wetransfer.com':1,'www.wetransfer.com':1,'we.tl':1,'github.com':1,'drive.google.com':1,'www.ejves.com':1,'koslow.com':1,'www.koslow.com':1,'esvs.org':1,'www.esvs.org':1,'edata.e-health.gov.ua':1};
+var OWN={'andrmixal.github.io':1,'andrmix.eu.org':1,'www.andrmix.eu.org':1};
+var TR={
+ uk:['Закрити','У новій вкладці'],ru:['Закрыть','В новой вкладке'],en:['Close','Open in new tab'],
+ de:['Schließen','In neuem Tab öffnen'],fr:['Fermer','Ouvrir dans un nouvel onglet'],
+ pl:['Zamknij','Otwórz w nowej karcie'],bg:['Затвори','Отвори в нов раздел'],
+ ja:['閉じる','新しいタブで開く'],zh:['关闭','在新标签页打开'],tr:['Kapat','Yeni sekmede aç']};
+var L=(document.documentElement.lang||'en').split('-')[0];var T=TR[L]||TR.en;
+var css='#xlk{position:fixed;inset:0;z-index:99999;background:#e8e8ea;display:none;flex-direction:column}'
++'#xlk.open{display:flex}'
++'#xlk .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#f5f5f7;border-bottom:1px solid #ddd;flex:none}'
++'#xlk .btn{display:inline-flex;align-items:center;justify-content:center;font:600 14px/30px system-ui,Arial,sans-serif;height:32px;padding:0 12px;box-sizing:border-box;border-radius:6px;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid #4a6ea6;touch-action:manipulation}'
++'#xlk .cls{background:#4a6ea6;color:#fff}'
++'#xlk .nt{background:#fff;color:#0b57d0}'
++'#xlk .host{flex:1;text-align:center;font:13px system-ui,Arial,sans-serif;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}'
++'#xlk iframe{flex:1;width:100%;border:0;background:#fff}'
++'@media(max-width:700px){#xlk .btn{height:44px;line-height:42px;font-size:16px;padding:0 16px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var box=null,fr=null,pushed=false;
+function build(){
+ box=document.createElement('div');box.id='xlk';
+ var bar=document.createElement('div');bar.className='bar';
+ var cls=document.createElement('button');cls.type='button';cls.className='btn cls';cls.textContent='✕ '+T[0];
+ var host=document.createElement('span');host.className='host';
+ var nt=document.createElement('a');nt.className='btn nt';nt.target='_blank';nt.rel='noopener';nt.textContent=T[1];
+ bar.appendChild(cls);bar.appendChild(host);bar.appendChild(nt);
+ fr=document.createElement('iframe');fr.setAttribute('allow','fullscreen');
+ box.appendChild(bar);box.appendChild(fr);
+ cls.onclick=function(){close(true);};
+ document.body.appendChild(box);
+}
+function open(url,host){
+ if(!box)build();
+ fr.src=url;box.querySelector('.host').textContent=host;box.querySelector('.nt').href=url;
+ box.classList.add('open');document.body.style.overflow='hidden';
+ if(!pushed){try{history.pushState({xlk:1},'');pushed=true;}catch(x){}}
+}
+function close(byBtn){
+ if(!box||!box.classList.contains('open'))return;
+ box.classList.remove('open');fr.src='about:blank';document.body.style.overflow='';
+ if(byBtn&&pushed){pushed=false;try{history.back();}catch(x){}}
+ else pushed=false;
+}
+window.addEventListener('popstate',function(){close(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true);});
+document.addEventListener('click',function(e){
+ if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+ if(box&&box.contains(a))return;
+ var h=a.getAttribute('href')||'';
+ if(!/^https?:\/\//i.test(h)||a.hasAttribute('download'))return;
+ var host;try{host=new URL(h).hostname.toLowerCase();}catch(x){return;}
+ if(host===location.hostname.toLowerCase()||OWN[host])return;
+ if(NOFRAME[host]){a.target='_blank';a.rel='noopener';return;}
+ e.preventDefault();open(h,host);
+});
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('a[href^="http"]').forEach(function(a){
+  try{var host=new URL(a.href).hostname.toLowerCase();}catch(x){return;}
+  if(NOFRAME[host]&&!OWN[host]){a.target='_blank';a.rel='noopener';}
+ });
+});
+})();
