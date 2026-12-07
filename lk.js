@@ -24,6 +24,7 @@ var TR={
  de:['Schließen','In neuem Tab öffnen'],fr:['Fermer','Ouvrir dans un nouvel onglet'],
  pl:['Zamknij','Otwórz w nowej karcie'],bg:['Затвори','Отвори в нов раздел'],
  ja:['閉じる','新しいタブで開く'],zh:['关闭','在新标签页打开'],tr:['Kapat','Yeni sekmede aç']};
+function ytId(u){try{var x=new URL(u);var hn=x.hostname.toLowerCase();if(hn==='youtu.be')return x.pathname.split('/')[1]||null;if(/(^|\.)youtube\.com$/.test(hn)&&x.pathname==='/watch')return x.searchParams.get('v');}catch(x){}return null;}
 var L=(document.documentElement.lang||'en').split('-')[0];var T=TR[L]||TR.en;
 var css='#xlk{position:fixed;inset:0;z-index:99999;background:#e8e8ea;display:none;flex-direction:column}'
 +'#xlk.open{display:flex}'
@@ -70,13 +71,15 @@ document.addEventListener('click',function(e){
  if(!/^https?:\/\//i.test(h)||a.hasAttribute('download'))return;
  var host;try{host=new URL(h).hostname.toLowerCase();}catch(x){return;}
  if(host===location.hostname.toLowerCase()||OWN[host])return;
+ var yid=ytId(h);
+ if(yid){e.preventDefault();open('https://www.youtube-nocookie.com/embed/'+yid+'?rel=0','youtube.com');return;}
  if(NOFRAME[host]){a.target='_blank';a.rel='noopener';return;}
  e.preventDefault();open(h,host);
 });
 document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('a[href^="http"]').forEach(function(a){
   try{var host=new URL(a.href).hostname.toLowerCase();}catch(x){return;}
-  if(NOFRAME[host]&&!OWN[host]){a.target='_blank';a.rel='noopener';}
+  if(NOFRAME[host]&&!OWN[host]&&!ytId(a.href)){a.target='_blank';a.rel='noopener';}
  });
 });
 })();
