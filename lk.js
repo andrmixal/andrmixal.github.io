@@ -83,3 +83,11 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 });
 })();
+
+/* keep list position when a collapsible card closes */
+document.addEventListener('toggle',function(e){
+ var d=e.target;
+ if(!d||d.tagName!=='DETAILS'||d.open)return;
+ var r=d.getBoundingClientRect();
+ if(r.top<0||r.top>window.innerHeight*0.6) d.scrollIntoView({block:'start'});
+},true);
