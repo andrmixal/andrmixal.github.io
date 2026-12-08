@@ -75,8 +75,7 @@ else try{
       bar.insertBefore(a,sp);
     });
   }
-}catch(e){}catch(e){}
-}
+}catch(e){}
 async function render(){
   var pdf=await pdfjsLib.getDocument(url).promise;
   st.textContent='';
