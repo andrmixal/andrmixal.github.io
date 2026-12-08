@@ -109,6 +109,16 @@
   "tr": "files/blind/Pub_Zvernennia_DSSP_ODA_2026-11-30_tr-9aa3d779.pdf",
   "uk": "files/blind/Pub_Zvernennia_DSSP_ODA_2026-11-30_uk-7226e557.pdf"
  },
+ "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08": {
+  "bg": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_bg-39d73fff.pdf",
+  "de": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_de-b8a5dfbc.pdf",
+  "en": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_en-943fa94d.pdf",
+  "fr": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_fr-aa09e4fb.pdf",
+  "pl": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_pl-a0ceec21.pdf",
+  "ru": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_ru-33ccff99.pdf",
+  "tr": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_tr-6f417a3f.pdf",
+  "uk": "files/blind/Pub_Zvernennia_NSZU_Filatova_UZD_2026-12-08_uk-44ca8f1b.pdf"
+ },
  "files/blind/Pub_Zvernennia_OOR_2026-12-01": {
   "bg": "files/blind/Pub_Zvernennia_OOR_2026-12-01_bg-251ffbd5.pdf",
   "de": "files/blind/Pub_Zvernennia_OOR_2026-12-01_de-a036e257.pdf",
@@ -194,6 +204,18 @@
   "tr": "files/cons/Heel fracture 2011_tr.pdf",
   "uk": "files/cons/Heel fracture 2011_uk.pdf",
   "zh": "files/cons/Heel fracture 2011_zh.pdf"
+ },
+ "files/cons/Knee MRI 2024": {
+  "bg": "files/cons/Knee MRI 2024_bg.pdf",
+  "de": "files/cons/Knee MRI 2024_de.pdf",
+  "en": "files/cons/Knee MRI 2024_en.pdf",
+  "fr": "files/cons/Knee MRI 2024_fr.pdf",
+  "ja": "files/cons/Knee MRI 2024_ja.pdf",
+  "pl": "files/cons/Knee MRI 2024_pl.pdf",
+  "ru": "files/cons/Knee MRI 2024_ru.pdf",
+  "tr": "files/cons/Knee MRI 2024_tr.pdf",
+  "uk": "files/cons/Knee MRI 2024_uk.pdf",
+  "zh": "files/cons/Knee MRI 2024_zh.pdf"
  },
  "files/cons/Knee discharge 2024": {
   "bg": "files/cons/Knee discharge 2024_bg.pdf",
@@ -383,17 +405,5 @@
   "ru": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_ru.pdf",
   "tr": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_tr.pdf",
   "zh": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_zh.pdf"
- },
- "files/cons/Knee MRI 2024": {
-  "uk": "files/cons/Knee MRI 2024_uk.pdf",
-  "ru": "files/cons/Knee MRI 2024_ru.pdf",
-  "en": "files/cons/Knee MRI 2024_en.pdf",
-  "de": "files/cons/Knee MRI 2024_de.pdf",
-  "fr": "files/cons/Knee MRI 2024_fr.pdf",
-  "pl": "files/cons/Knee MRI 2024_pl.pdf",
-  "bg": "files/cons/Knee MRI 2024_bg.pdf",
-  "tr": "files/cons/Knee MRI 2024_tr.pdf",
-  "zh": "files/cons/Knee MRI 2024_zh.pdf",
-  "ja": "files/cons/Knee MRI 2024_ja.pdf"
  }
 }
