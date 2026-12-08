@@ -50,6 +50,10 @@ cb.onclick=function(){
 var rdone=false;
 document.getElementById('pr').onclick=function(){if(rdone){window.print();}};
 var bk=document.getElementById('bk');
+var HM={en:'Home',uk:'Головна',ru:'Главная',de:'Startseite',tr:'Ana sayfa',fr:'Accueil',bg:'Начало',pl:'Strona główna',zh:'首页',ja:'ホーム'};
+var hm=document.getElementById('hm');
+hm.href='/'+lang+'/index.html';
+var hmt=HM[lang]||HM.en;hm.title=hmt;hm.setAttribute('aria-label',hmt);
 var back='/'+lang+'/index.html';
 var ml=f.match(/^letters\/files\/(\d+)\//);
 var mr=f.match(/^replies\/files\/(reply-\d+)\.pdf$/);
