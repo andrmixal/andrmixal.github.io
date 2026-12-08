@@ -61,7 +61,8 @@ if(ml){back='/'+lang+'/letter-'+ml[1]+'.html';}
 else if(mr){back='/'+lang+'/'+mr[1]+'.html';}
 else try{
   var rm=await fetch('/files/manifest.json');var man=await rm.json();
-  var key=f.replace(/\.pdf$/i,'').replace(/[_-](uk|en|ru|de|fr|pl|bg|tr|ja|zh)(-[0-9a-f]{8})?$/i,'');
+  var fd;try{fd=decodeURIComponent(f);}catch(e){fd=f;}
+  var key=fd.replace(/\.pdf$/i,'').replace(/[_-](uk|en|ru|de|fr|pl|bg|tr|ja|zh)(-[0-9a-f]{8})?$/i,'');
   if(man[key]){
     var NL={uk:'\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430',en:'English',ru:'\u0420\u0443\u0441\u0441\u043a\u0438\u0439',de:'Deutsch',fr:'Fran\u00e7ais',pl:'Polski',bg:'\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438',tr:'T\u00fcrk\u00e7e',ja:'\u65e5\u672c\u8a9e',zh:'\u4e2d\u6587'};
     var bar=document.getElementById('bar'),sp=bar.querySelector('.sp');
@@ -70,7 +71,7 @@ else try{
       var a=document.createElement('a');
       a.className='btn s';a.textContent=NL[l];
       a.href='/viewer.html?f='+man[key][l]+'&lang='+l;
-      if(man[key][l]===f){a.style.background='#fe368c';a.style.color='#1d1d1f';a.style.borderColor='#1d1d1f';}
+      if(man[key][l]===fd){a.style.background='#fe368c';a.style.color='#1d1d1f';a.style.borderColor='#1d1d1f';}
       bar.insertBefore(a,sp);
     });
   }
