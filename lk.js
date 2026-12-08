@@ -32,7 +32,8 @@ var css='#xlk{position:fixed;inset:0;z-index:99999;background:#e8e8ea;display:no
 +'#xlk .btn{display:inline-flex;align-items:center;justify-content:center;font:600 14px/30px system-ui,Arial,sans-serif;height:32px;padding:0 12px;box-sizing:border-box;border-radius:6px;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid #4a6ea6;touch-action:manipulation}'
 +'#xlk .cls{background:#4a6ea6;color:#fff}'
 +'#xlk .nt{background:#fff;color:#0b57d0}'
-+'#xlk .host{flex:1;text-align:center;font:13px system-ui,Arial,sans-serif;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}'
++'#xlk .hm{flex:1;display:flex;justify-content:center;align-items:center}'
++'#xlk .hm img{display:block;width:32px;height:32px;border:2px solid #a97c1b;border-radius:50%;box-sizing:border-box}'
 +'#xlk iframe{flex:1;width:100%;border:0;background:#fff}'
 +'@media(max-width:700px){#xlk .btn{height:44px;line-height:42px;font-size:16px;padding:0 16px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -41,9 +42,12 @@ function build(){
  box=document.createElement('div');box.id='xlk';
  var bar=document.createElement('div');bar.className='bar';
  var cls=document.createElement('button');cls.type='button';cls.className='btn cls';cls.textContent='✕ '+T[0];
- var host=document.createElement('span');host.className='host';
+ var hm=document.createElement('a');hm.className='hm';hm.href='/'+L+'/index.html';
+ var HMT={uk:'Головна',ru:'Главная',en:'Home',de:'Startseite',fr:'Accueil',pl:'Strona główna',bg:'Начало',ja:'ホーム',zh:'首页',tr:'Ana sayfa'};
+ hm.title=HMT[L]||HMT.en;hm.setAttribute('aria-label',hm.title);
+ var hmi=document.createElement('img');hmi.src='/img/home.svg';hmi.alt='';hm.appendChild(hmi);
  var nt=document.createElement('a');nt.className='btn nt';nt.target='_blank';nt.rel='noopener';nt.textContent=T[1];
- bar.appendChild(cls);bar.appendChild(host);bar.appendChild(nt);
+ bar.appendChild(cls);bar.appendChild(hm);bar.appendChild(nt);
  fr=document.createElement('iframe');fr.setAttribute('allow','fullscreen');
  box.appendChild(bar);box.appendChild(fr);
  cls.onclick=function(){close(true);};
@@ -51,7 +55,7 @@ function build(){
 }
 function open(url,host){
  if(!box)build();
- fr.src=url;box.querySelector('.host').textContent=host;box.querySelector('.nt').href=url;
+ fr.src=url;box.querySelector('.nt').href=url;
  box.classList.add('open');document.body.style.overflow='hidden';
  if(!pushed){try{history.pushState({xlk:1},'');pushed=true;}catch(x){}}
 }
