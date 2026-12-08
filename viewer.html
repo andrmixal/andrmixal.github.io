@@ -22,7 +22,7 @@ body{background:#fff}
 #doc{max-width:none;margin:0;padding:0}
 .pg{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:100%}
 }
-@media(max-width:700px){#doc{padding:8px 4px 24px}}
+@media(max-width:700px){#doc{padding:8px 4px 24px}#act .btn{padding:0 8px;font-size:13px}}
 @media(max-width:700px){h1{margin:0 0 20px}h2{margin-top:20px}}</style>
 </head>
 <body>
@@ -30,13 +30,13 @@ body{background:#fff}
 <a class="btn s" id="hm" href="#" aria-label="Home" title="Home" style="display:inline-block;width:40px;height:40px;border:2px solid #a97c1b;border-radius:50%;overflow:hidden;box-sizing:border-box;flex:none;padding:0"><img src="/img/home.svg" alt="" style="width:100%;height:100%;display:block"></a>
 <a class="btn s" id="bk" href="#">&#8592; <span id="lbk">Back</span></a>
 <span class="sp"></span>
-<a class="btn p" id="dl" href="#" download><span id="ldl">Download</span></a>
+<span id="act" style="display:flex;gap:6px;flex:none"><a class="btn p" id="dl" href="#" download><span id="ldl">Download</span></a>
 <button class="btn p" id="cp" type="button"><span id="lcp">Copy link</span></button>
-<button class="btn p" id="pr" type="button"><span id="lpr">Print</span></button>
+<button class="btn p" id="pr" type="button"><span id="lpr">Print</span></button></span>
 </div>
 <div id="doc"></div>
 <div id="st"></div>
-<script type="module" src="/js/viewer.js?v=7"></script>
+<script type="module" src="/js/viewer.js?v=8"></script>
 <style id="hdrsync">
 h1{font-size:clamp(20px,5vw,26px)!important;line-height:1.25!important;margin:0 0 20px!important}
 
