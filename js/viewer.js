@@ -1,6 +1,15 @@
 import * as pdfjsLib from '/js/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/pdf.worker.min.mjs';
 var L={en:["Back","Download","Print","Loading…","Could not display the PDF. Use Download or Print.","Page %d of %d"],uk:["Назад","Скачати","Друкувати","Завантаження…","Не вдалося показати PDF. Скористайтеся «Скачати» або «Друкувати».","Сторінка %d з %d"],ru:["Назад","Скачать","Распечатать","Загрузка…","Не удалось показать PDF. Воспользуйтесь «Скачать» или «Распечатать».","Страница %d из %d"],de:["Zurück","Herunterladen","Drucken","Wird geladen…","PDF konnte nicht angezeigt werden. Bitte „Herunterladen“ oder „Drucken“ verwenden.","Seite %d von %d"],tr:["Geri","İndir","Yazdır","Yükleniyor…","PDF gösterilemedi. „İndir“ veya „Yazdır“ kullanın.","Sayfa %d / %d"],fr:["Retour","Télécharger","Imprimer","Chargement…","Impossible d'afficher le PDF. Utilisez « Télécharger » ou « Imprimer ».","Page %d sur %d"],bg:["Назад","Изтегляне","Печат","Зареждане…","PDF не може да се покаже. Ползвайте „Изтегляне“ или „Печат“.","Страница %d от %d"],pl:["Wstecz","Pobierz","Drukuj","Wczytywanie…","Nie udało się wyświetlić PDF. Użyj „Pobierz“ lub „Drukuj“.","Strona %d z %d"],zh:["返回","下载","打印","加载中…","无法显示 PDF。请使用“下载”或“打印”。","第 %d 页 / 共 %d 页"],ja:["戻る","ダウンロード","印刷","読み込み中…","PDF を表示できませんでした。「ダウンロード」または「印刷」をご利用ください。","%d ページ / 全 %d ページ"]};
+var NT={uk:'\u041f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0443 \u043d\u0435\u043c\u0430\u0454',en:'No translation',ru:'\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u043d\u0435\u0442',de:'Keine \u00dcbersetzung',fr:'Pas de traduction',pl:'Brak t\u0142umaczenia',bg:'\u041d\u044f\u043c\u0430 \u043f\u0440\u0435\u0432\u043e\u0434',tr:'\u00c7eviri yok',ja:'\u7ffb\u8a33\u304c\u3042\u308a\u307e\u305b\u3093',zh:'\u6682\u65e0\u7ffb\u8bd1'};
+function setNote(l){
+  var nt=document.getElementById('nt');if(!nt)return;
+  nt.textContent='';
+  if(!own||l===own){nt.hidden=true;return;}
+  var a=document.createElement('span');a.textContent=NT[l]||NT.en;nt.appendChild(a);
+  if(l!=='en'){var b=document.createElement('span');b.className='nt2';b.textContent=NT.en;nt.appendChild(b);}
+  nt.hidden=false;
+}
 var q=new URLSearchParams(location.search);
 var f=q.get('f')||'';
 if(!/^[A-Za-z0-9\/_.()% ,''+-]+\.(pdf|jpe?g|png|webp)$/i.test(f)||f.indexOf('..')>=0){throw new Error('bad file');}
@@ -90,14 +99,13 @@ try{
   var ent=man[key];
   if(ent){
     LANGS.forEach(function(l){if(ent[l]){vers[l]=ent[l];if(ent[l]===fd)own=l;}});
-    if(ent.en){['zh','ja'].forEach(function(l){if(!vers[l])vers[l]=ent.en;});}
     if(!ent.uk&&fd===key+'.pdf'){vers.uk=fd;own='uk';}
+    if(ent._own&&!own)own=ent._own;
   }
 }catch(e){}
 var IMGRE=/\.(jpe?g|png|webp)$/i;
 if(!own){var sm=fd.match(/[_-](uk|en|ru|de|fr|pl|bg|tr|ja|zh)(-[0-9a-f]{8})?\.pdf$/i);if(sm)own=sm[1].toLowerCase();}
 if(!own&&IMGRE.test(fd))own='uk';
-if(!own)own='uk';
 /* the file must match the requested language: never show another language's PDF under this language */
 if(lang!==own&&vers[lang]&&vers[lang]!==fd){
   fd=vers[lang];f=fd;orig=fd;own=lang;
@@ -105,6 +113,7 @@ if(lang!==own&&vers[lang]&&vers[lang]!==fd){
   dl.href=url;dl.setAttribute('download',name);
 }
 var disp=lang;
+setNote(lang);
 var bar=document.getElementById('bar'),sp=bar.querySelector('.sp');
 var chips={},gen=0;
 function chipUrl(l){
@@ -150,11 +159,12 @@ async function switchTo(l){
   var g=++gen;
   disp=l;lang=l;
   var t=vers[l]||orig;
+  if(vers[l])own=l;
   url='/'+t;
   name=t.split('/').pop();
   document.title=name;
   dl.href=url;dl.setAttribute('download',name);
-  uiLang(l);paintChips();
+  uiLang(l);paintChips();setNote(l);
   try{history.replaceState(null,'',chipUrl(l));}catch(e){}
   document.getElementById('doc').innerHTML='';
   st.textContent=L[l][3];

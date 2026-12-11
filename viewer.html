@@ -16,8 +16,11 @@ html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;backgr
 #doc{max-width:900px;margin:0 auto;padding:10px 8px 30px}.pgw{margin:0 auto 22px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}.pgc{font:13px system-ui,Arial,sans-serif;color:#666;text-align:center;padding:14px 0 6px}
 .pg{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 #st{text-align:center;color:#666;font-size:14px;padding:14px}
+#nt{max-width:900px;margin:10px auto 0;padding:10px 12px;box-sizing:border-box;background:#fff3d6;border:1px solid #d9a72b;border-radius:6px;color:#5a4300;font:600 16px/1.35 system-ui,Arial,sans-serif;text-align:center}
+#nt[hidden]{display:none}
+#nt .nt2{display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px}
 @media print{
-#bar,#st{display:none!important}
+#bar,#st,#nt{display:none!important}
 body{background:#fff}
 #doc{max-width:none;margin:0;padding:0}
 .pg{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:100%}
@@ -34,9 +37,10 @@ body{background:#fff}
 <button class="btn p" id="cp" type="button"><span id="lcp">Copy link</span></button>
 <button class="btn p" id="pr" type="button"><span id="lpr">Print</span></button></span>
 </div>
+<div id="nt" hidden></div>
 <div id="doc"></div>
 <div id="st"></div>
-<script type="module" src="/js/viewer.js?v=17"></script>
+<script type="module" src="/js/viewer.js?v=18"></script>
 <style id="hdrsync">
 h1{font-size:clamp(20px,5vw,26px)!important;line-height:1.25!important;margin:0 0 20px!important}
 

@@ -2,11 +2,17 @@
  "files/1079/Alexianer_letters_2026-11-30_original_and": {
   "uk": "files/1079/Alexianer_letters_2026-11-30_original_and_UK-5e959bd8.pdf"
  },
- "files/1079/Dopovnennia_Departament_1079_Alexianer_v3_2026-12-02-efe112a1": {},
+ "files/1079/Dopovnennia_Departament_1079_Alexianer_v3_2026-12-02-efe112a1": {
+  "_own": "uk"
+ },
  "files/1079/Vypyska_027o_Odrex_Ivanova_2026-06-16-bd82793a": {},
- "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe": {},
+ "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe": {
+  "_own": "uk"
+ },
  "files/1079/Zayava_1079_Dodatok1_Mikhaliov_2026-11-29-ad7d25ab": {},
- "files/1079/Zghoda_PD_inozemni_ZOZ_Mikhaliov_2026-11-29-4f96cecf": {},
+ "files/1079/Zghoda_PD_inozemni_ZOZ_Mikhaliov_2026-11-29-4f96cecf": {
+  "_own": "uk"
+ },
  "files/1079/Zobovyazannia_1079_Dodatok2_Mikhaliov_2026-11-29-f2176aed": {},
  "files/blind/Pub_Dopovidna_Usatove_PMSD_2026-12-01": {
   "bg": "files/blind/Pub_Dopovidna_Usatove_PMSD_2026-12-01_bg-2f2b516b.pdf",
@@ -315,7 +321,9 @@
   "zh": "files/cons/2026-amosov-invitation_zh.pdf"
  },
  "files/cons/Akt_822_2018-08-01_KP_OOKB_uro": {},
- "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16": {},
+ "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16": {
+  "_own": "uk"
+ },
  "files/cons/Consultation note 2011": {
   "bg": "files/cons/Consultation note 2011_bg.pdf",
   "de": "files/cons/Consultation note 2011_de.pdf",
@@ -436,7 +444,9 @@
   "uk": "files/cons/NAMU reply 2026-07-23.pdf",
   "zh": "files/cons/NAMU reply 2026_zh.pdf"
  },
- "files/cons/NAMU reply 2026-07-23": {},
+ "files/cons/NAMU reply 2026-07-23": {
+  "_own": "uk"
+ },
  "files/cons/Neurologist consult 2024-06-27": {
   "bg": "files/cons/Neurologist consult 2024-06-27_bg.pdf",
   "de": "files/cons/Neurologist consult 2024-06-27_de.pdf",
@@ -461,7 +471,9 @@
   "uk": "files/cons/One-page case summary_uk.pdf",
   "zh": "files/cons/One-page case summary_zh.pdf"
  },
- "files/cons/Orthopedic trauma consult 2024-05-24": {},
+ "files/cons/Orthopedic trauma consult 2024-05-24": {
+  "_own": "uk"
+ },
  "files/cons/Remote consult family doctor 2026": {
   "bg": "files/cons/Remote consult family doctor 2026_bg.pdf",
   "de": "files/cons/Remote consult family doctor 2026_de.pdf",
@@ -546,7 +558,9 @@
   "uk": "files/cons/Varicocele surgery discharge 5800 2011_uk.pdf",
   "zh": "files/cons/Varicocele surgery discharge 5800 2011_zh.pdf"
  },
- "files/cons/Vascular surgeon conclusion, May-Thurner": {},
+ "files/cons/Vascular surgeon conclusion, May-Thurner": {
+  "_own": "uk"
+ },
  "files/cons/Vascular surgeon record 2026": {
   "bg": "files/cons/Vascular surgeon record 2026_bg.pdf",
   "de": "files/cons/Vascular surgeon record 2026_de.pdf",
@@ -615,10 +629,18 @@
  "files/dis/Vysnovok_2010-07-16_RIMI_US_kalytky_doppler": {},
  "files/dis/Vysnovok_2011-02-10_Virtus_duplex_ven_nyzhnikh_kintsivok": {},
  "files/lab/Analizy_EKG_nevrolog_rentgen_2011-03-10_16_KH_DPSU": {},
- "files/lab/Lab results 2024-04-09": {},
- "files/lab/Lab results 2024-05-09": {},
- "files/lab/Lab results 2024-07-16": {},
- "files/lab/Lab results 2024-07-23": {},
+ "files/lab/Lab results 2024-04-09": {
+  "_own": "uk"
+ },
+ "files/lab/Lab results 2024-05-09": {
+  "_own": "uk"
+ },
+ "files/lab/Lab results 2024-07-16": {
+  "_own": "uk"
+ },
+ "files/lab/Lab results 2024-07-23": {
+  "_own": "uk"
+ },
  "files/lab/Test results (general)": {},
  "files/mil/VLK-2018": {
   "bg": "files/mil/VLK-2018_bg.pdf",
@@ -668,7 +690,9 @@
   "uk": "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06.pdf",
   "zh": "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06_zh.pdf"
  },
- "files/oth/Consultation-note": {},
+ "files/oth/Consultation-note": {
+  "_own": "uk"
+ },
  "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06": {
   "bg": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_bg.pdf",
   "de": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_de.pdf",
@@ -684,7 +708,9 @@
  "files/us/ECG April 22, 2011": {},
  "files/us/Kidney ultrasound April 22, 2011": {},
  "files/us/Left renal vein ultrasound April 22, 2011": {},
- "files/us/MRI knee report 2024-03-28": {},
+ "files/us/MRI knee report 2024-03-28": {
+  "_own": "uk"
+ },
  "files/us/Scrotum angiography": {
   "bg": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_bg.pdf",
   "de": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_de.pdf",
@@ -697,9 +723,15 @@
   "uk": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_uk.pdf",
   "zh": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_zh.pdf"
  },
- "files/us/US prostate report 2024-05-06": {},
- "files/us/US scrotum report 2024-05-06": {},
- "files/us/US varicocele complex report 2024-05-08": {},
+ "files/us/US prostate report 2024-05-06": {
+  "_own": "uk"
+ },
+ "files/us/US scrotum report 2024-05-06": {
+  "_own": "uk"
+ },
+ "files/us/US varicocele complex report 2024-05-08": {
+  "_own": "uk"
+ },
  "files/us/Vysnovok_2011-03-15_MRT_poperekovyi_Mediart": {},
  "files/us/Vysnovok_2011-04-21_USD_kalytky_ASS_Medical": {},
  "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical": {
@@ -714,9 +746,13 @@
   "uk": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_uk.pdf",
   "zh": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_zh.pdf"
  },
- "letters/archive/files/anadolu-invitation-2026-12-07": {},
+ "letters/archive/files/anadolu-invitation-2026-12-07": {
+  "_own": "en"
+ },
  "letters/archive/files/anadolu-proforma-19760289": {},
- "letters/files/01/Original_01": {},
+ "letters/files/01/Original_01": {
+  "_own": "uk"
+ },
  "letters/files/02/Original_02": {
   "bg": "letters/files/02/Original_02_bg.pdf",
   "de": "letters/files/02/Original_02_de.pdf",
@@ -1065,7 +1101,9 @@
   "uk": "letters/files/76/Original_76.pdf",
   "zh": "letters/files/76/Original_76_zh.pdf"
  },
- "replies/files/avgerinos-2026-09-07": {},
+ "replies/files/avgerinos-2026-09-07": {
+  "_own": "en"
+ },
  "replies/files/dpsu-2026-12-08": {
   "bg": "replies/files/dpsu-2026-12-08_bg.pdf",
   "de": "replies/files/dpsu-2026-12-08_de.pdf",
@@ -1090,22 +1128,56 @@
   "uk": "replies/files/ec-sante-2026-12-08_uk.pdf",
   "zh": "replies/files/ec-sante-2026-12-08_zh.pdf"
  },
- "replies/files/memorial-proforma-2026-08-12": {},
- "replies/files/reply-01": {},
- "replies/files/reply-02": {},
- "replies/files/reply-03": {},
- "replies/files/reply-04": {},
- "replies/files/reply-05": {},
- "replies/files/reply-06": {},
- "replies/files/reply-07": {},
- "replies/files/reply-08": {},
- "replies/files/reply-09": {},
- "replies/files/reply-10": {},
- "replies/files/reply-11": {},
- "replies/files/reply-14": {},
- "replies/files/reply-18": {},
- "replies/files/reply-19": {},
- "replies/files/reply-20": {},
+ "replies/files/memorial-proforma-2026-08-12": {
+  "_own": "uk"
+ },
+ "replies/files/reply-01": {
+  "_own": "uk"
+ },
+ "replies/files/reply-02": {
+  "_own": "uk"
+ },
+ "replies/files/reply-03": {
+  "_own": "uk"
+ },
+ "replies/files/reply-04": {
+  "_own": "uk"
+ },
+ "replies/files/reply-05": {
+  "_own": "uk"
+ },
+ "replies/files/reply-06": {
+  "_own": "uk"
+ },
+ "replies/files/reply-07": {
+  "_own": "uk"
+ },
+ "replies/files/reply-08": {
+  "_own": "uk"
+ },
+ "replies/files/reply-09": {
+  "_own": "uk"
+ },
+ "replies/files/reply-10": {
+  "_own": "uk"
+ },
+ "replies/files/reply-11": {
+  "_own": "uk"
+ },
+ "replies/files/reply-14": {
+  "_own": "uk"
+ },
+ "replies/files/reply-18": {
+  "_own": "uk"
+ },
+ "replies/files/reply-19": {
+  "_own": "uk"
+ },
+ "replies/files/reply-20": {
+  "_own": "uk"
+ },
  "replies/files/reply-21": {},
- "replies/files/usz-2026-11-17": {}
+ "replies/files/usz-2026-11-17": {
+  "_own": "en"
+ }
 }
