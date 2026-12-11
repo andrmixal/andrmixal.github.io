@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /css/
+Disallow: /js/
+Disallow: /files/manifest.json
+Disallow: /service-worker.js
+Disallow: /sw.js
+Disallow: /lk.js
+Disallow: /nav-pdf.js
+Disallow: /google
 
 Sitemap: https://andrmixal.github.io/sitemap.xml
