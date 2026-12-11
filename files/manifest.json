@@ -833,18 +833,7 @@
   "uk": "letters/files/12/Original_12_uk.pdf",
   "zh": "letters/files/12/Original_12_zh.pdf"
  },
- "letters/files/13/Original_13": {
-  "bg": "letters/files/13/Original_13_bg.pdf",
-  "de": "letters/files/13/Original_13_de.pdf",
-  "en": "letters/files/13/Original_13.pdf",
-  "fr": "letters/files/13/Original_13_fr.pdf",
-  "ja": "letters/files/13/Original_13_ja.pdf",
-  "pl": "letters/files/13/Original_13_pl.pdf",
-  "ru": "letters/files/13/Original_13_ru.pdf",
-  "tr": "letters/files/13/Original_13_tr.pdf",
-  "uk": "letters/files/13/Original_13_uk.pdf",
-  "zh": "letters/files/13/Original_13_zh.pdf"
- },
+ "letters/files/13/Original_13": {},
  "letters/files/14/Original_14": {
   "bg": "letters/files/14/Original_14_bg.pdf",
   "de": "letters/files/14/Original_14_de.pdf",
