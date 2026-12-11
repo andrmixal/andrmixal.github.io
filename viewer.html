@@ -6,7 +6,27 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
 <title>PDF</title>
-<link rel="stylesheet" href="/css/site.css?v=1">
+<style>h1,h2,h3{font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;background:#e8e8ea}
+#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#f5f5f7;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:2}
+#bar .sp{flex:1}
+.btn{display:inline-block;font:600 14px/30px system-ui,Arial,sans-serif;height:32px;padding:0 10px;box-sizing:border-box;border-radius:6px;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid #4a6ea6}
+.btn.p{background:#4a6ea6;color:#fff}
+.btn.s{background:#fff;color:#0b57d0}
+#doc{max-width:900px;margin:0 auto;padding:10px 8px 30px}.pgw{margin:0 auto 22px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}.pgc{font:13px system-ui,Arial,sans-serif;color:#666;text-align:center;padding:14px 0 6px}
+.pg{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#st{text-align:center;color:#666;font-size:14px;padding:14px}
+#nt{max-width:900px;margin:10px auto 0;padding:10px 12px;box-sizing:border-box;background:#fff3d6;border:1px solid #d9a72b;border-radius:6px;color:#5a4300;font:600 16px/1.35 system-ui,Arial,sans-serif;text-align:center}
+#nt[hidden]{display:none}
+#nt .nt2{display:block;font-size:13px;font-weight:600;opacity:.75;margin-top:2px}
+@media print{
+#bar,#st,#nt{display:none!important}
+body{background:#fff}
+#doc{max-width:none;margin:0;padding:0}
+.pg{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:100%}
+}
+@media(max-width:700px){#doc{padding:8px 4px 24px}#act .btn{padding:0 8px;font-size:13px}}
+@media(max-width:700px){h1{margin:0 0 20px}h2{margin-top:20px}}</style>
 </head>
 <body>
 <div id="bar">
@@ -21,6 +41,12 @@
 <div id="doc"></div>
 <div id="st"></div>
 <script type="module" src="/js/viewer.js?v=21"></script>
+<style id="hdrsync">
+h1{font-size:clamp(20px,5vw,26px)!important;line-height:1.25!important;margin:0 0 20px!important}
 
+header .t{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center;gap:6px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header .t>span{text-align:center}
+@media(max-width:480px){header .t{gap:4px!important}}
+</style>
 </body>
 </html>
