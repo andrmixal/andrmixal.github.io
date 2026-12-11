@@ -5,15 +5,12 @@
  "files/1079/Dopovnennia_Departament_1079_Alexianer_v3_2026-12-02-efe112a1": {
   "_own": "uk"
  },
- "files/1079/Vypyska_027o_Odrex_Ivanova_2026-06-16-bd82793a": {},
  "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe": {
   "_own": "uk"
  },
- "files/1079/Zayava_1079_Dodatok1_Mikhaliov_2026-11-29-ad7d25ab": {},
  "files/1079/Zghoda_PD_inozemni_ZOZ_Mikhaliov_2026-11-29-4f96cecf": {
   "_own": "uk"
  },
- "files/1079/Zobovyazannia_1079_Dodatok2_Mikhaliov_2026-11-29-f2176aed": {},
  "files/blind/Pub_Dopovidna_Usatove_PMSD_2026-12-01": {
   "bg": "files/blind/Pub_Dopovidna_Usatove_PMSD_2026-12-01_bg-2f2b516b.pdf",
   "de": "files/blind/Pub_Dopovidna_Usatove_PMSD_2026-12-01_de-b0fe8ea4.pdf",
@@ -248,18 +245,6 @@
   "uk": "files/blind/Pub_Zvernennia_Usatove_PMSD_2026-11-30_uk-341ffde4.pdf",
   "zh": "files/blind/Pub_Zvernennia_Usatove_PMSD_2026-11-30_zh-0c8f180d.pdf"
  },
- "files/cons/2002 Ophthalmology exam conclusion Tarus": {
-  "bg": "files/cons/2002 Ophthalmology exam conclusion Tarus_bg.pdf",
-  "de": "files/cons/2002 Ophthalmology exam conclusion Tarus_de.pdf",
-  "en": "files/cons/2002 Ophthalmology exam conclusion Tarus_en.pdf",
-  "fr": "files/cons/2002 Ophthalmology exam conclusion Tarus_fr.pdf",
-  "ja": "files/cons/2002 Ophthalmology exam conclusion Tarus_ja.pdf",
-  "pl": "files/cons/2002 Ophthalmology exam conclusion Tarus_pl.pdf",
-  "ru": "files/cons/2002 Ophthalmology exam conclusion Tarus_ru.pdf",
-  "tr": "files/cons/2002 Ophthalmology exam conclusion Tarus_tr.pdf",
-  "uk": "files/cons/2002 Ophthalmology exam conclusion Tarus_uk.pdf",
-  "zh": "files/cons/2002 Ophthalmology exam conclusion Tarus_zh.pdf"
- },
  "files/cons/2011 Urology orchialgia consult GKB10": {
   "bg": "files/cons/2011 Urology orchialgia consult GKB10_bg.pdf",
   "de": "files/cons/2011 Urology orchialgia consult GKB10_de.pdf",
@@ -309,18 +294,8 @@
   "zh": "files/cons/2024 Urology consult MKL10 form 028o_zh.pdf"
  },
  "files/cons/2026-amosov-invitation": {
-  "bg": "files/cons/2026-amosov-invitation_bg.pdf",
-  "de": "files/cons/2026-amosov-invitation_de.pdf",
-  "en": "files/cons/2026-amosov-invitation_en.pdf",
-  "fr": "files/cons/2026-amosov-invitation_fr.pdf",
-  "ja": "files/cons/2026-amosov-invitation_ja.pdf",
-  "pl": "files/cons/2026-amosov-invitation_pl.pdf",
-  "ru": "files/cons/2026-amosov-invitation_ru.pdf",
-  "tr": "files/cons/2026-amosov-invitation_tr.pdf",
-  "uk": "files/cons/2026-amosov-invitation.jpg",
-  "zh": "files/cons/2026-amosov-invitation_zh.pdf"
+  "uk": "files/cons/2026-amosov-invitation.jpg"
  },
- "files/cons/Akt_822_2018-08-01_KP_OOKB_uro": {},
  "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16": {
   "_own": "uk"
  },
@@ -335,18 +310,6 @@
   "tr": "files/cons/Consultation note 2011_tr.pdf",
   "uk": "files/cons/Consultation note 2011_uk.pdf",
   "zh": "files/cons/Consultation note 2011_zh.pdf"
- },
- "files/cons/Duplex leg veins Dychkovsky 2023-02-04": {
-  "bg": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_bg.pdf",
-  "de": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_de.pdf",
-  "en": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_en.pdf",
-  "fr": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_fr.pdf",
-  "ja": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_ja.pdf",
-  "pl": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_pl.pdf",
-  "ru": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_ru.pdf",
-  "tr": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_tr.pdf",
-  "uk": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_uk.pdf",
-  "zh": "files/cons/Duplex leg veins Dychkovsky 2023-02-04_zh.pdf"
  },
  "files/cons/ENT consult 2024-06-28": {
   "bg": "files/cons/ENT consult 2024-06-28_bg.pdf",
@@ -372,18 +335,6 @@
   "uk": "files/cons/Heel fracture 2011_uk.pdf",
   "zh": "files/cons/Heel fracture 2011_zh.pdf"
  },
- "files/cons/Knee MRI 2024": {
-  "bg": "files/cons/Knee MRI 2024_bg.pdf",
-  "de": "files/cons/Knee MRI 2024_de.pdf",
-  "en": "files/cons/Knee MRI 2024_en.pdf",
-  "fr": "files/cons/Knee MRI 2024_fr.pdf",
-  "ja": "files/cons/Knee MRI 2024_ja.pdf",
-  "pl": "files/cons/Knee MRI 2024_pl.pdf",
-  "ru": "files/cons/Knee MRI 2024_ru.pdf",
-  "tr": "files/cons/Knee MRI 2024_tr.pdf",
-  "uk": "files/cons/Knee MRI 2024_uk.pdf",
-  "zh": "files/cons/Knee MRI 2024_zh.pdf"
- },
  "files/cons/Knee discharge 2024": {
   "bg": "files/cons/Knee discharge 2024_bg.pdf",
   "de": "files/cons/Knee discharge 2024_de.pdf",
@@ -396,18 +347,6 @@
   "uk": "files/cons/Knee discharge 2024_uk.pdf",
   "zh": "files/cons/Knee discharge 2024_zh.pdf"
  },
- "files/cons/Knee ultrasound 2024": {
-  "bg": "files/cons/Knee ultrasound 2024_bg.pdf",
-  "de": "files/cons/Knee ultrasound 2024_de.pdf",
-  "en": "files/cons/Knee ultrasound 2024_en.pdf",
-  "fr": "files/cons/Knee ultrasound 2024_fr.pdf",
-  "ja": "files/cons/Knee ultrasound 2024_ja.pdf",
-  "pl": "files/cons/Knee ultrasound 2024_pl.pdf",
-  "ru": "files/cons/Knee ultrasound 2024_ru.pdf",
-  "tr": "files/cons/Knee ultrasound 2024_tr.pdf",
-  "uk": "files/cons/Knee ultrasound 2024_uk.pdf",
-  "zh": "files/cons/Knee ultrasound 2024_zh.pdf"
- },
  "files/cons/Konsultatsiia_LOR_2016-07-13_Aristo": {
   "bg": "files/cons/Konsultatsiia_LOR_2016-07-13_Aristo_bg.pdf",
   "de": "files/cons/Konsultatsiia_LOR_2016-07-13_Aristo_de.pdf",
@@ -419,18 +358,6 @@
   "tr": "files/cons/Konsultatsiia_LOR_2016-07-13_Aristo_tr.pdf",
   "uk": "files/cons/Konsultatsiia_LOR_2016-07-13_Aristo_uk.pdf",
   "zh": "files/cons/Konsultatsiia_LOR_2016-07-13_Aristo_zh.pdf"
- },
- "files/cons/Lumbar MRI 2024": {
-  "bg": "files/cons/Lumbar MRI 2024_bg.pdf",
-  "de": "files/cons/Lumbar MRI 2024_de.pdf",
-  "en": "files/cons/Lumbar MRI 2024_en.pdf",
-  "fr": "files/cons/Lumbar MRI 2024_fr.pdf",
-  "ja": "files/cons/Lumbar MRI 2024_ja.pdf",
-  "pl": "files/cons/Lumbar MRI 2024_pl.pdf",
-  "ru": "files/cons/Lumbar MRI 2024_ru.pdf",
-  "tr": "files/cons/Lumbar MRI 2024_tr.pdf",
-  "uk": "files/cons/Lumbar MRI 2024_uk.pdf",
-  "zh": "files/cons/Lumbar MRI 2024_zh.pdf"
  },
  "files/cons/NAMU reply 2026": {
   "bg": "files/cons/NAMU reply 2026_bg.pdf",
@@ -474,18 +401,6 @@
  "files/cons/Orthopedic trauma consult 2024-05-24": {
   "_own": "uk"
  },
- "files/cons/Remote consult family doctor 2026": {
-  "bg": "files/cons/Remote consult family doctor 2026_bg.pdf",
-  "de": "files/cons/Remote consult family doctor 2026_de.pdf",
-  "en": "files/cons/Remote consult family doctor 2026_en.pdf",
-  "fr": "files/cons/Remote consult family doctor 2026_fr.pdf",
-  "ja": "files/cons/Remote consult family doctor 2026_ja.pdf",
-  "pl": "files/cons/Remote consult family doctor 2026_pl.pdf",
-  "ru": "files/cons/Remote consult family doctor 2026_ru.pdf",
-  "tr": "files/cons/Remote consult family doctor 2026_tr.pdf",
-  "uk": "files/cons/Remote consult family doctor 2026_uk.pdf",
-  "zh": "files/cons/Remote consult family doctor 2026_zh.pdf"
- },
  "files/cons/Shalimov reply 2026": {
   "bg": "files/cons/Shalimov reply 2026_bg.pdf",
   "de": "files/cons/Shalimov reply 2026_de.pdf",
@@ -495,7 +410,6 @@
   "pl": "files/cons/Shalimov reply 2026_pl.pdf",
   "ru": "files/cons/Shalimov reply 2026_ru.pdf",
   "tr": "files/cons/Shalimov reply 2026_tr.pdf",
-  "uk": "files/cons/Shalimov reply 2026_uk.pdf",
   "zh": "files/cons/Shalimov reply 2026_zh.pdf"
  },
  "files/cons/Urology consult 2024-05-03": {
@@ -534,18 +448,6 @@
   "uk": "files/cons/Urology consult 2024-06-28_uk.pdf",
   "zh": "files/cons/Urology consult 2024-06-28_zh.pdf"
  },
- "files/cons/Urology epicrisis 1999": {
-  "bg": "files/cons/Urology epicrisis 1999_bg.pdf",
-  "de": "files/cons/Urology epicrisis 1999_de.pdf",
-  "en": "files/cons/Urology epicrisis 1999_en.pdf",
-  "fr": "files/cons/Urology epicrisis 1999_fr.pdf",
-  "ja": "files/cons/Urology epicrisis 1999_ja.pdf",
-  "pl": "files/cons/Urology epicrisis 1999_pl.pdf",
-  "ru": "files/cons/Urology epicrisis 1999_ru.pdf",
-  "tr": "files/cons/Urology epicrisis 1999_tr.pdf",
-  "uk": "files/cons/Urology epicrisis 1999_uk.pdf",
-  "zh": "files/cons/Urology epicrisis 1999_zh.pdf"
- },
  "files/cons/Varicocele surgery discharge 5800 2011": {
   "bg": "files/cons/Varicocele surgery discharge 5800 2011_bg.pdf",
   "de": "files/cons/Varicocele surgery discharge 5800 2011_de.pdf",
@@ -573,62 +475,6 @@
   "uk": "files/cons/Vascular surgeon record 2026_uk.pdf",
   "zh": "files/cons/Vascular surgeon record 2026_zh.pdf"
  },
- "files/cons/Vypyska 027o Odrex 2026-06-16": {
-  "bg": "files/cons/Vypyska 027o Odrex 2026-06-16_bg.pdf",
-  "de": "files/cons/Vypyska 027o Odrex 2026-06-16_de.pdf",
-  "en": "files/cons/Vypyska 027o Odrex 2026-06-16_en.pdf",
-  "fr": "files/cons/Vypyska 027o Odrex 2026-06-16_fr.pdf",
-  "ja": "files/cons/Vypyska 027o Odrex 2026-06-16_ja.pdf",
-  "pl": "files/cons/Vypyska 027o Odrex 2026-06-16_pl.pdf",
-  "ru": "files/cons/Vypyska 027o Odrex 2026-06-16_ru.pdf",
-  "tr": "files/cons/Vypyska 027o Odrex 2026-06-16_tr.pdf",
-  "uk": "files/cons/Vypyska 027o Odrex 2026-06-16_uk.pdf",
-  "zh": "files/cons/Vypyska 027o Odrex 2026-06-16_zh.pdf"
- },
- "files/cons/Vypyska_027o_Odrex_Ivanova_2026-06-16": {},
- "files/cons/Zayava 1079 Annex1": {
-  "bg": "files/cons/Zayava 1079 Annex1_bg.pdf",
-  "de": "files/cons/Zayava 1079 Annex1_de.pdf",
-  "en": "files/cons/Zayava 1079 Annex1_en.pdf",
-  "fr": "files/cons/Zayava 1079 Annex1_fr.pdf",
-  "ja": "files/cons/Zayava 1079 Annex1_ja.pdf",
-  "pl": "files/cons/Zayava 1079 Annex1_pl.pdf",
-  "ru": "files/cons/Zayava 1079 Annex1_ru.pdf",
-  "tr": "files/cons/Zayava 1079 Annex1_tr.pdf",
-  "uk": "files/cons/Zayava 1079 Annex1_uk.pdf",
-  "zh": "files/cons/Zayava 1079 Annex1_zh.pdf"
- },
- "files/cons/Zghoda 1079 personal data consent": {
-  "bg": "files/cons/Zghoda 1079 personal data consent_bg.pdf",
-  "de": "files/cons/Zghoda 1079 personal data consent_de.pdf",
-  "en": "files/cons/Zghoda 1079 personal data consent_en.pdf",
-  "fr": "files/cons/Zghoda 1079 personal data consent_fr.pdf",
-  "ja": "files/cons/Zghoda 1079 personal data consent_ja.pdf",
-  "pl": "files/cons/Zghoda 1079 personal data consent_pl.pdf",
-  "ru": "files/cons/Zghoda 1079 personal data consent_ru.pdf",
-  "tr": "files/cons/Zghoda 1079 personal data consent_tr.pdf",
-  "uk": "files/cons/Zghoda 1079 personal data consent_uk.pdf",
-  "zh": "files/cons/Zghoda 1079 personal data consent_zh.pdf"
- },
- "files/cons/Zobovyazannia 1079 Annex2": {
-  "bg": "files/cons/Zobovyazannia 1079 Annex2_bg.pdf",
-  "de": "files/cons/Zobovyazannia 1079 Annex2_de.pdf",
-  "en": "files/cons/Zobovyazannia 1079 Annex2_en.pdf",
-  "fr": "files/cons/Zobovyazannia 1079 Annex2_fr.pdf",
-  "ja": "files/cons/Zobovyazannia 1079 Annex2_ja.pdf",
-  "pl": "files/cons/Zobovyazannia 1079 Annex2_pl.pdf",
-  "ru": "files/cons/Zobovyazannia 1079 Annex2_ru.pdf",
-  "tr": "files/cons/Zobovyazannia 1079 Annex2_tr.pdf",
-  "uk": "files/cons/Zobovyazannia 1079 Annex2_uk.pdf",
-  "zh": "files/cons/Zobovyazannia 1079 Annex2_zh.pdf"
- },
- "files/dis/Vypyska_1999-08-20_UrolOdesa": {},
- "files/dis/Vypyska_2007-01-31_IHT_Shalimova": {},
- "files/dis/Vysnovok_2002-05-25_Tarus": {},
- "files/dis/Vysnovok_2007-01-26_KNIIKEH_radiolog": {},
- "files/dis/Vysnovok_2010-07-16_RIMI_US_kalytky_doppler": {},
- "files/dis/Vysnovok_2011-02-10_Virtus_duplex_ven_nyzhnikh_kintsivok": {},
- "files/lab/Analizy_EKG_nevrolog_rentgen_2011-03-10_16_KH_DPSU": {},
  "files/lab/Lab results 2024-04-09": {
   "_own": "uk"
  },
@@ -640,43 +486,6 @@
  },
  "files/lab/Lab results 2024-07-23": {
   "_own": "uk"
- },
- "files/lab/Test results (general)": {},
- "files/mil/VLK-2018": {
-  "bg": "files/mil/VLK-2018_bg.pdf",
-  "de": "files/mil/VLK-2018_de.pdf",
-  "en": "files/mil/VLK-2018_en.pdf",
-  "fr": "files/mil/VLK-2018_fr.pdf",
-  "ja": "files/mil/VLK-2018_ja.pdf",
-  "pl": "files/mil/VLK-2018_pl.pdf",
-  "ru": "files/mil/VLK-2018_ru.pdf",
-  "tr": "files/mil/VLK-2018_tr.pdf",
-  "uk": "files/mil/VLK-2018_uk.pdf",
-  "zh": "files/mil/VLK-2018_zh.pdf"
- },
- "files/mr/mri_knee_right_2024-03-28": {
-  "bg": "files/mr/mri_knee_right_2024-03-28_bg.pdf",
-  "de": "files/mr/mri_knee_right_2024-03-28_de.pdf",
-  "en": "files/mr/mri_knee_right_2024-03-28_en.pdf",
-  "fr": "files/mr/mri_knee_right_2024-03-28_fr.pdf",
-  "ja": "files/mr/mri_knee_right_2024-03-28_ja.pdf",
-  "pl": "files/mr/mri_knee_right_2024-03-28_pl.pdf",
-  "ru": "files/mr/mri_knee_right_2024-03-28_ru.pdf",
-  "tr": "files/mr/mri_knee_right_2024-03-28_tr.pdf",
-  "uk": "files/mr/mri_knee_right_2024-03-28_uk.pdf",
-  "zh": "files/mr/mri_knee_right_2024-03-28_zh.pdf"
- },
- "files/mr/mri_lumbar_spine_2024-04-03": {
-  "bg": "files/mr/mri_lumbar_spine_2024-04-03_bg.pdf",
-  "de": "files/mr/mri_lumbar_spine_2024-04-03_de.pdf",
-  "en": "files/mr/mri_lumbar_spine_2024-04-03_en.pdf",
-  "fr": "files/mr/mri_lumbar_spine_2024-04-03_fr.pdf",
-  "ja": "files/mr/mri_lumbar_spine_2024-04-03_ja.pdf",
-  "pl": "files/mr/mri_lumbar_spine_2024-04-03_pl.pdf",
-  "ru": "files/mr/mri_lumbar_spine_2024-04-03_ru.pdf",
-  "tr": "files/mr/mri_lumbar_spine_2024-04-03_tr.pdf",
-  "uk": "files/mr/mri_lumbar_spine_2024-04-03_uk.pdf",
-  "zh": "files/mr/mri_lumbar_spine_2024-04-03_zh.pdf"
  },
  "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06": {
   "bg": "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06_bg.pdf",
@@ -705,9 +514,6 @@
   "uk": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06.pdf",
   "zh": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_zh.pdf"
  },
- "files/us/ECG April 22, 2011": {},
- "files/us/Kidney ultrasound April 22, 2011": {},
- "files/us/Left renal vein ultrasound April 22, 2011": {},
  "files/us/MRI knee report 2024-03-28": {
   "_own": "uk"
  },
@@ -741,8 +547,6 @@
   "tr": "files/us/US varicocele complex report 2024-05-08_tr-a200a042.pdf",
   "zh": "files/us/US varicocele complex report 2024-05-08_zh-39f4cfdb.pdf"
  },
- "files/us/Vysnovok_2011-03-15_MRT_poperekovyi_Mediart": {},
- "files/us/Vysnovok_2011-04-21_USD_kalytky_ASS_Medical": {},
  "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical": {
   "bg": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_bg.pdf",
   "de": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_de.pdf",
@@ -1187,7 +991,6 @@
  "replies/files/reply-20": {
   "_own": "uk"
  },
- "replies/files/reply-21": {},
  "replies/files/usz-2026-11-17": {
   "_own": "en"
  }
