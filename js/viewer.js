@@ -12,7 +12,7 @@ function setNote(l){
 }
 var q=new URLSearchParams(location.search);
 var f=q.get('f')||'';
-if(!/^[A-Za-z0-9\/_.()% ,''+-]+\.(pdf|jpe?g|png|webp)$/i.test(f)||f.indexOf('..')>=0){throw new Error('bad file');}
+if(!/^[A-Za-z0-9][A-Za-z0-9\/_.()% ,'+-]*\.(pdf|jpe?g|png|webp)$/i.test(f)||f.indexOf('..')>=0||f.indexOf('//')>=0||f.charAt(0)==='/'){throw new Error('bad file');}
 var lang=(q.get('lang')||q.get('l')||'');
 if(!lang){
   try{var rl=(document.referrer||'').match(/\/(uk|en|ru|de|fr|pl|bg|tr|zh|ja)\//);if(rl)lang=rl[1];}catch(e){}
