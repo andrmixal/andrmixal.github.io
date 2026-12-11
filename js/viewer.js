@@ -94,7 +94,7 @@ var fd;try{fd=decodeURIComponent(f);}catch(e){fd=f;}
 var orig=fd;
 var vers={},own='';
 try{
-  var man=await (await fetch('/files/manifest.json')).json();
+  var man=await (await fetch('/files/manifest.json',{cache:'no-store'})).json();
   var key=fd.replace(/\.(pdf|jpe?g|png|webp)$/i,'').replace(/[_-](uk|en|ru|de|fr|pl|bg|tr|ja|zh)(-[0-9a-f]{8})?$/i,'');
   var ent=man[key];
   if(ent){
