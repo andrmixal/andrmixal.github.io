@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://andrmixal.github.io/sitemap-2026-12-11.xml
 Sitemap: https://andrmixal.github.io/sitemap.xml
