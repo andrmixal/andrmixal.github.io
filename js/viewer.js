@@ -88,8 +88,8 @@ if(page){var bn=page.replace(/\.html$/,'');if(!hasPage(bn)||bn==='viewer')page='
 var fallbackPage=docPage||page||'timeline.html';
 var back='/'+lang+'/'+fallbackPage;
 /* language row: the same chips as on the site pages */
-var LANGS=['uk','en','ru','de','fr','pl','bg','tr','zh','ja'];
-var NL={uk:'\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430',en:'English',ru:'\u0420\u0443\u0441\u0441\u043a\u0438\u0439',de:'Deutsch',fr:'Fran\u00e7ais',pl:'Polski',bg:'\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438',tr:'T\u00fcrk\u00e7e',zh:'\u4e2d\u6587',ja:'\u65e5\u672c\u8a9e'};
+var LANGS=['uk','en','ru'];
+var NL={uk:'\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430',en:'English',ru:'\u0420\u0443\u0441\u0441\u043a\u0438\u0439'};
 var fd;try{fd=decodeURIComponent(f);}catch(e){fd=f;}
 var orig=fd;
 var vers={},own='';
