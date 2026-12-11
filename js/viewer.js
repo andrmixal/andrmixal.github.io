@@ -99,7 +99,7 @@ try{
   var ent=man[key];
   if(ent){
     LANGS.forEach(function(l){if(ent[l]){vers[l]=ent[l];if(ent[l]===fd)own=l;}});
-    if(!ent.uk&&fd===key+'.pdf'){vers.uk=fd;own='uk';}
+    if(!ent.uk&&!ent._own&&fd===key+'.pdf'){vers.uk=fd;own='uk';}
     if(ent._own&&!own)own=ent._own;
   }
 }catch(e){}
