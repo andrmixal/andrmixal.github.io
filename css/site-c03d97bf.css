@@ -18,7 +18,7 @@ main .l a[href*="linkedin.com"]{background:#0a66c2}
 main .l a[href*="facebook.com"]{background:#1877f2}
 main .l a[href*="wa.me"]{background:#1ea952}
 main .l a[href*="viber:"]{background:#7360f2}
-main .l a[href*="t.me"]{background:#2aabee}
+main .l a[href*="t.me"]{background:#2aabee}.l a[href^="sms:"]{background:#34c759}.l a[href^="facetime:"]{background:#0b8043}
 .telw{position:relative;display:inline-block}
 button.tel{font:inherit;font-weight:600;color:#0b57d0;background:#e9f1f9;border:2px solid #0b57d0;border-radius:999px;padding:6px 14px;cursor:pointer}
 #telpop{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:50;background:#fff;border:1px solid #d0d0d5;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px;white-space:nowrap;max-width:90vw}
