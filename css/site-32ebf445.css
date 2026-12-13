@@ -48,3 +48,6 @@ header .t>span{text-align:center}
 main a{text-decoration-skip-ink:none;-webkit-text-decoration-skip-ink:none}
 
 main p a.nt,main li a.nt,main a.nt{display:inline!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;color:#0b57d0!important;text-decoration:underline;text-underline-offset:2px}
+
+.tbar a.tbtn.p,.tbar button.tbtn.p{background:#4a6ea6!important;color:#fff!important;border-color:#4a6ea6!important}
+.tbar a.tbtn.s,.tbar button.tbtn.s{background:#fff!important;color:#0b57d0!important}
