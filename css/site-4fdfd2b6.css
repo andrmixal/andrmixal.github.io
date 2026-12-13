@@ -53,3 +53,5 @@ main p a.nt,main li a.nt,main a.nt{display:inline!important;padding:0!important;
 header .t>span{grid-column:2}
 header .hrow{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:6px;flex-wrap:wrap;margin-top:8px}
 header .hrow .mb,header .hrow .dlb{margin-top:0}
+
+header .hrow .dlb{margin-left:0!important}
