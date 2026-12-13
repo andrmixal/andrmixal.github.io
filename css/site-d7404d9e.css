@@ -35,3 +35,5 @@ header .t>span{text-align:center}
 @media(max-width:480px){header .t{gap:4px!important}}
 
 main a{text-decoration-skip-ink:none;-webkit-text-decoration-skip-ink:none}
+
+.docbtn{display:block;margin:10px 0 0}
