@@ -19,7 +19,7 @@ if(!lang){
 }
 if(!L[lang])lang='en';
 document.documentElement.lang=lang;
-document.getElementById('lbk').textContent=L[lang][0];
+var _lbk=document.getElementById('lbk');if(_lbk)_lbk.textContent=L[lang][0];
 document.getElementById('ldl').textContent=L[lang][1];
 document.getElementById('lpr').textContent=L[lang][2];
 var st=document.getElementById('st');st.textContent=L[lang][3];
@@ -132,13 +132,13 @@ function paintChips(){
 }
 function uiLang(l){
   document.documentElement.lang=l;
-  document.getElementById('lbk').textContent=L[l][0];
+  var _lbk2=document.getElementById('lbk');if(_lbk2)_lbk2.textContent=L[l][0];
   document.getElementById('ldl').textContent=L[l][1];
   document.getElementById('lpr').textContent=L[l][2];
   var h2=document.getElementById('hm');h2.href='/'+l+'/index.html';
   var t=HM[l]||HM.en;h2.title=t;h2.setAttribute('aria-label',t);
   cl.textContent=(CT[l]||CT.en)[0];
-  bk.href='/'+l+(orig.indexOf('files/blind/')===0?'/blind.html':'/'+fallbackPage);
+  if(bk)bk.href='/'+l+(orig.indexOf('files/blind/')===0?'/blind.html':'/'+fallbackPage);
 }
 LANGS.forEach(function(l){
   var a=document.createElement('a');
@@ -150,7 +150,7 @@ LANGS.forEach(function(l){
   chips[l]=a;bar.insertBefore(a,sp);
 });
 paintChips();
-bk.onclick=function(e){
+if(bk)bk.onclick=function(e){
   try{
     if(document.referrer&&(new URL(document.referrer)).origin===location.origin&&history.length>1){e.preventDefault();history.back();}
   }catch(x){}
