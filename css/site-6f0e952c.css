@@ -36,3 +36,7 @@ main p a.nt,main li a.nt,main a.nt{display:inline!important;padding:0!important;
 
 .tbar a.tbtn.p,.tbar button.tbtn.p{background:#4a6ea6!important;color:#fff!important;border-color:#4a6ea6!important}
 .tbar a.tbtn.s,.tbar button.tbtn.s{background:#fff!important;color:#0b57d0!important}
+
+header .t>span{grid-column:2}
+header .hrow{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:6px;flex-wrap:wrap;margin-top:8px}
+header .hrow .mb,header .hrow .dlb{margin-top:0}
