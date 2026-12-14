@@ -58,3 +58,5 @@ header .hrow .dlb{margin-left:0!important}
 .docbtn{display:block;margin:10px 0 0}
 .docbtn a{display:inline-block;max-width:100%;padding:10px 16px;border:1px solid #c9d2dd;border-radius:8px;background:#fff;color:#0b57d0;font-weight:600;text-decoration:none;line-height:1.35}
 .docbtn a:hover{border-color:#0b57d0}
+main p span.docbtn a,main p span.docbtn a[href]{display:inline-block;box-sizing:border-box;max-width:100%;padding:10px 16px;border:1px solid #c9d2dd;border-radius:8px;background:#fff;color:#0b57d0;font-weight:600;text-decoration:none;line-height:1.35}
+main p span.docbtn a:hover{border-color:#0b57d0}
