@@ -55,3 +55,6 @@ header .hrow{display:flex;align-items:center;justify-content:flex-start;text-ali
 header .hrow .mb,header .hrow .dlb{margin-top:0}
 
 header .hrow .dlb{margin-left:0!important}
+.docbtn{display:block;margin:10px 0 0}
+.docbtn a{display:inline-block;max-width:100%;padding:10px 16px;border:1px solid #c9d2dd;border-radius:8px;background:#fff;color:#0b57d0;font-weight:600;text-decoration:none;line-height:1.35}
+.docbtn a:hover{border-color:#0b57d0}
