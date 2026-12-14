@@ -49,3 +49,4 @@ header .hrow{display:flex;align-items:center;justify-content:flex-start;text-ali
 header .hrow .mb,header .hrow .dlb{margin-top:0}
 
 header .hrow .dlb{margin-left:0!important}
+details.pb>summary a.li{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#0b57d0;text-decoration:underline;text-underline-offset:2px}
