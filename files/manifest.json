@@ -227,9 +227,6 @@
   "ru": "files/cons/Varicocele surgery discharge 5800 2011_ru.pdf",
   "uk": "files/cons/Varicocele surgery discharge 5800 2011_uk.pdf"
  },
- "files/cons/Vascular surgeon conclusion, May-Thurner": {
-  "_own": "uk"
- },
  "files/cons/Vascular surgeon record 2026": {
   "en": "files/cons/Vascular surgeon record 2026_en.pdf",
   "ru": "files/cons/Vascular surgeon record 2026_ru.pdf",
@@ -254,19 +251,10 @@
   "ru": "files/img/left-lower-leg-venous-ulcer.jpg",
   "uk": "files/img/left-lower-leg-venous-ulcer.jpg"
  },
- "files/lab/Lab results 2024-04-09": {
-  "_own": "uk"
- },
- "files/lab/Lab results 2024-05-09": {
-  "_own": "uk"
- },
  "files/lab/Lab results 2024-07-16": {
   "en": "files/lab/Lab results 2024-07-16_en.pdf",
   "ru": "files/lab/Lab results 2024-07-16_ru.pdf",
   "uk": "files/lab/Lab results 2024-07-16.pdf"
- },
- "files/lab/Lab results 2024-07-23": {
-  "_own": "uk"
  },
  "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06": {
   "en": "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06_en.pdf",
@@ -517,15 +505,12 @@
   "_own": "uk"
  },
  "replies/files/reply-03": {
-  "_own": "uk"
+  "_own": "uk",
+  "uk": "replies/files/reply-03.pdf",
+  "en": "replies/files/reply-03_en.pdf",
+  "ru": "replies/files/reply-03_ru.pdf"
  },
  "replies/files/reply-04": {
-  "_own": "uk"
- },
- "replies/files/reply-05": {
-  "_own": "uk"
- },
- "replies/files/reply-06": {
   "_own": "uk"
  },
  "replies/files/reply-07": {
@@ -544,9 +529,6 @@
   "_own": "uk"
  },
  "replies/files/reply-11": {
-  "_own": "uk"
- },
- "replies/files/reply-14": {
   "_own": "uk"
  },
  "replies/files/reply-18": {
