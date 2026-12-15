@@ -1,6 +1,9 @@
 {
  "files/1079/Alexianer_letters_2026-11-30_original_and": {
-  "uk": "files/1079/Alexianer_letters_2026-11-30_original_and_UK-5e959bd8.pdf"
+  "_own": "de",
+  "uk": "files/1079/Alexianer_letters_2026-11-30_original_and_UK-5e959bd8.pdf",
+  "en": "files/1079/Alexianer_letters_2026-11-30_original_and_en.pdf",
+  "ru": "files/1079/Alexianer_letters_2026-11-30_original_and_ru.pdf"
  },
  "files/1079/Dopovnennia_Departament_1079_Alexianer_v3_2026-12-02-efe112a1": {
   "en": "files/1079/Dopovnennia_Departament_1079_Alexianer_v3_2026-12-02-efe112a1_en.pdf",
@@ -338,7 +341,10 @@
   "_own": "en"
  },
  "letters/files/01/Original_01": {
-  "_own": "uk"
+  "_own": "uk",
+  "uk": "letters/files/01/Original_01.pdf",
+  "en": "letters/files/01/Original_01_en.pdf",
+  "ru": "letters/files/01/Original_01_ru.pdf"
  },
  "letters/files/02/Original_02": {
   "en": "letters/files/02/Original_02.pdf",
