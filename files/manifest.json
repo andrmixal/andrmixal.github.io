@@ -556,5 +556,20 @@
  },
  "replies/files/usz-2026-11-17": {
   "_own": "en"
+ },
+ "files/us/Kidney ultrasound April 22, 2011": {
+  "en": "files/us/Kidney ultrasound April 22, 2011_en.pdf",
+  "ru": "files/us/Kidney ultrasound April 22, 2011_ru.pdf",
+  "uk": "files/us/Kidney ultrasound April 22, 2011.pdf"
+ },
+ "files/us/Vysnovok_2011-04-21_USD_kalytky_ASS_Medical": {
+  "en": "files/us/Vysnovok_2011-04-21_USD_kalytky_ASS_Medical_en.pdf",
+  "ru": "files/us/Vysnovok_2011-04-21_USD_kalytky_ASS_Medical_ru.pdf",
+  "uk": "files/us/Vysnovok_2011-04-21_USD_kalytky_ASS_Medical.pdf"
+ },
+ "files/us/Vysnovok_2011-03-15_MRT_poperekovyi_Mediart": {
+  "en": "files/us/Vysnovok_2011-03-15_MRT_poperekovyi_Mediart_en.pdf",
+  "ru": "files/us/Vysnovok_2011-03-15_MRT_poperekovyi_Mediart_ru.pdf",
+  "uk": "files/us/Vysnovok_2011-03-15_MRT_poperekovyi_Mediart.pdf"
  }
 }
