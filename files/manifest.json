@@ -138,7 +138,9 @@
   "uk": "files/cons/2026-shalimov-reply.pdf"
  },
  "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16": {
-  "_own": "uk"
+  "en": "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16_en.pdf",
+  "ru": "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16_ru.pdf",
+  "uk": "files/cons/CT paranasal sinuses + orthopantomogram report 2024-07-16.pdf"
  },
  "files/cons/Consultation note 2011": {
   "en": "files/cons/Consultation note 2011_en.pdf",
@@ -187,7 +189,9 @@
   "uk": "files/cons/One-page case summary_uk.pdf"
  },
  "files/cons/Orthopedic trauma consult 2024-05-24": {
-  "_own": "uk"
+  "en": "files/cons/Orthopedic trauma consult 2024-05-24_en.pdf",
+  "ru": "files/cons/Orthopedic trauma consult 2024-05-24_ru.pdf",
+  "uk": "files/cons/Orthopedic trauma consult 2024-05-24.pdf"
  },
  "files/cons/Shalimov reply 2026": {
   "en": "files/cons/Shalimov reply 2026_en.pdf",
@@ -247,7 +251,9 @@
   "_own": "uk"
  },
  "files/lab/Lab results 2024-07-16": {
-  "_own": "uk"
+  "en": "files/lab/Lab results 2024-07-16_en.pdf",
+  "ru": "files/lab/Lab results 2024-07-16_ru.pdf",
+  "uk": "files/lab/Lab results 2024-07-16.pdf"
  },
  "files/lab/Lab results 2024-07-23": {
   "_own": "uk"
@@ -286,7 +292,9 @@
   "uk": "files/thanks/Pub_Podiaka_Vygoda_silrada_Mikhaliov_2026-12-10_uk.pdf"
  },
  "files/us/MRI knee report 2024-03-28": {
-  "_own": "uk"
+  "en": "files/us/MRI knee report 2024-03-28_en.pdf",
+  "ru": "files/us/MRI knee report 2024-03-28_ru.pdf",
+  "uk": "files/us/MRI knee report 2024-03-28.pdf"
  },
  "files/us/Scrotum angiography": {
   "en": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_en.pdf",
@@ -294,10 +302,14 @@
   "uk": "files/us/Vysnovok_2011-05-13_KT_maloho_tazu_kalytky_ASS_Medical_uk.pdf"
  },
  "files/us/US prostate report 2024-05-06": {
-  "_own": "uk"
+  "en": "files/us/US prostate report 2024-05-06_en.pdf",
+  "ru": "files/us/US prostate report 2024-05-06_ru.pdf",
+  "uk": "files/us/US prostate report 2024-05-06.pdf"
  },
  "files/us/US scrotum report 2024-05-06": {
-  "_own": "uk"
+  "en": "files/us/US scrotum report 2024-05-06_en.pdf",
+  "ru": "files/us/US scrotum report 2024-05-06_ru.pdf",
+  "uk": "files/us/US scrotum report 2024-05-06.pdf"
  },
  "files/us/US varicocele complex report 2024-05-08": {
   "_own": "uk",
