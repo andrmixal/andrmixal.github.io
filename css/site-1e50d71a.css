@@ -133,3 +133,14 @@ th{background:#f2f2f2!important;color:#000!important}
 main a[href*="files/"]:not([class]),main a[href*="replies/"]:not([class]),main a[href*="letters/"]:not([class]),nav a:not(.dlb):not(.dn),.lang a{background:#fff!important;color:#000!important}
 }
 
+
+/* dark theme fixes 2 */
+main a:not(.tbtn):not(.hs):not(.p){color:#8fb6ff!important}
+main a:not(.tbtn):not(.hs):not(.p):visited{color:#c3a8ff!important}
+main a.nt,main p a.nt,main li a.nt,a.bk{color:#8fb6ff!important}
+[style*="background:#f1f8f1"],[style*="background:#f5f5f7"],[style*="background:#e8e8ea"]{background:#1b2027!important}
+[style*="background:#eef8f1"],[style*="background:#eef4fc"],[style*="background:#f4f7fa"],[style*="background:#f5f5f5"]{background:#1b2027!important}
+@media print{
+main a:not(.tbtn):not(.hs):not(.p),main a.nt,a.bk{color:#000!important}
+[style*="background:#f1f8f1"],[style*="background:#eef8f1"],[style*="background:#eef4fc"],[style*="background:#f4f7fa"],[style*="background:#f5f5f5"]{background:#fff!important}
+}
