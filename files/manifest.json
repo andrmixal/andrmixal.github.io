@@ -507,7 +507,10 @@
   "_own": "uk"
  },
  "replies/files/reply-09": {
-  "_own": "uk"
+  "_own": "uk",
+  "en": "replies/files/reply-09_en.pdf",
+  "ru": "replies/files/reply-09_ru.pdf",
+  "uk": "replies/files/reply-09.pdf"
  },
  "replies/files/reply-10": {
   "_own": "uk"
@@ -528,7 +531,10 @@
   "uk": "replies/files/reply-19.pdf"
  },
  "replies/files/reply-20": {
-  "_own": "uk"
+  "_own": "uk",
+  "en": "replies/files/reply-20_en.pdf",
+  "ru": "replies/files/reply-20_ru.pdf",
+  "uk": "replies/files/reply-20.pdf"
  },
  "replies/files/usz-2026-11-17": {
   "_own": "en"
