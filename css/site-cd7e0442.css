@@ -123,3 +123,9 @@ main a:not(.tbtn):not(.hs):not(.p),main a.nt,a.bk{color:#000!important}
 input,textarea,select,button,.mb,.sbox,#sq,.tbtn{background:#fff!important;color:#000!important;border-color:#999!important}
 header,nav,footer,#bar,.swbar{background:#fff!important;color:#000!important;border-color:#ccc!important}
 }
+
+/* dark theme fixes 3 */
+main .l a{color:#fff!important}
+#telcall{color:#1d1d1f!important}
+[id$="pop"]{background:#1b2027!important;border-color:#333a42!important}
+[id$="copy"]{color:#e3e6e9!important}
