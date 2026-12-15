@@ -8,7 +8,10 @@
   "uk": "files/1079/Dopovnennia_Departament_1079_Alexianer_v3_2026-12-02-efe112a1.pdf"
  },
  "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe": {
-  "_own": "uk"
+  "_own": "uk",
+  "uk": "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe.pdf",
+  "en": "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe_en.pdf",
+  "ru": "files/1079/ZRAZOK_Klopotannia_MKL10_1079_2026-11-29-caf08dfe_ru.pdf"
  },
  "files/1079/Zghoda_PD_inozemni_ZOZ_Mikhaliov_2026-11-29-4f96cecf": {
   "en": "files/1079/Zghoda_PD_inozemni_ZOZ_Mikhaliov_2026-11-29-4f96cecf_en.pdf",
@@ -268,7 +271,10 @@
   "uk": "files/ookl/Zvernennia_OOKL_LOR_Matsiuk_Mikhalov_2026-12-06.pdf"
  },
  "files/oth/Consultation-note": {
-  "_own": "uk"
+  "_own": "ru",
+  "ru": "files/oth/Consultation-note.pdf",
+  "uk": "files/oth/Consultation-note_uk.pdf",
+  "en": "files/oth/Consultation-note_en.pdf"
  },
  "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06": {
   "en": "files/shalimov/Zvernennia_Shalimov_NSZU_2026-12-06_en.pdf",
