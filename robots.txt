@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /css/
-Disallow: /js/
 Disallow: /files/manifest.json
 Disallow: /service-worker.js
 Disallow: /sw.js
