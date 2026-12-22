@@ -7,4 +7,4 @@ Disallow: /lk.js
 Disallow: /nav-pdf.js
 Disallow: /google
 
-Sitemap: https://andrmixal.github.io/sitemap.xml
+Sitemap: https://andrmixal.github.io/sitemap-index.xml
