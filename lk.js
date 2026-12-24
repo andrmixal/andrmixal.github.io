@@ -17,7 +17,8 @@ var st=document.createElement('style'); st.textContent=css; document.head.append
 
 /* external links: modal viewer with top bar (same look as the PDF viewer) */
 (function(){
-var NOFRAME={'site-likes.andrmixal.workers.dev':1,'www.google.com':1,'maps.google.com':1,'youtu.be':1,'www.youtube.com':1,'youtube.com':1,'m.youtube.com':1,'www.klinikum-hochsauerland.de':1,'lnkd.in':1,'www.linkedin.com':1,'linkedin.com':1,'www.facebook.com':1,'facebook.com':1,'m.facebook.com':1,'www.swisstransfer.com':1,'swisstransfer.com':1,'t.me':1,'nszu.gov.ua':1,'www.nszu.gov.ua':1,'esu.com.ua':1,'www.medevac-ukraine.com':1,'wetransfer.com':1,'www.wetransfer.com':1,'we.tl':1,'github.com':1,'drive.google.com':1,'www.ejves.com':1,'koslow.com':1,'www.koslow.com':1,'esvs.org':1,'www.esvs.org':1,'edata.e-health.gov.ua':1};
+/* hosts known to allow embedding: only these open in the in-page modal. */
+var FRAME={};
 var OWN={'andrmixal.github.io':1,'andrmix.eu.org':1,'www.andrmix.eu.org':1};
 var TR={
  uk:['Закрити','У новій вкладці'],ru:['Закрыть','В новой вкладке'],en:['Close','Open in new tab'],
@@ -77,15 +78,16 @@ document.addEventListener('click',function(e){
  var host;try{host=new URL(h).hostname.toLowerCase();}catch(x){return;}
  if(host===location.hostname.toLowerCase()||OWN[host])return;
  var yid=ytId(h);
+ if(window.innerWidth<=700){a.target='_blank';a.rel='noopener';return;}
  if(yid){e.preventDefault();open('https://www.youtube-nocookie.com/embed/'+yid+'?rel=0','youtube.com');return;}
- if(NOFRAME[host]){a.target='_blank';a.rel='noopener';return;}
- e.preventDefault();open(h,host);
+ if(FRAME[host]){e.preventDefault();open(h,host);return;}
+ a.target='_blank';a.rel='noopener';
 });
 document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('a[href^="http"]').forEach(function(a){
   try{var host=new URL(a.href).hostname.toLowerCase();}catch(x){return;}
   if(a.classList&&a.classList.contains('swv'))return;
-  if(NOFRAME[host]&&!OWN[host]&&!ytId(a.href)){a.target='_blank';a.rel='noopener';}
+  if(!FRAME[host]&&!OWN[host]&&!ytId(a.href)){a.target='_blank';a.rel='noopener';}
  });
 });
 })();
