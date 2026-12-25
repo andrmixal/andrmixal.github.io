@@ -113,7 +113,9 @@ if(lang!==own&&vers[lang]&&vers[lang]!==fd){
  dl.href=url;dl.setAttribute('download',name);
 }
 var disp=lang;
-setNote(lang);
+/* a document with no other-language versions has nothing to switch to: no chips, no note */
+var multi=false;LANGS.forEach(function(l){if(vers[l]&&vers[l]!==fd)multi=true;});
+if(multi){setNote(lang);}else{var _nt=document.getElementById('nt');if(_nt)_nt.hidden=true;}
 var bar=document.getElementById('bar'),sp=bar.querySelector('.sp');
 var chips={},gen=0;
 function chipUrl(l){
@@ -141,6 +143,7 @@ function uiLang(l){
  if(bk)bk.href='/'+l+(orig.indexOf('files/blind/')===0?'/blind.html':'/'+fallbackPage);
 }
 LANGS.forEach(function(l){
+ if(!multi)return;
  var a=document.createElement('a');
  a.className='btn s';a.textContent=NL[l];a.setAttribute('hreflang',l);
  a.onclick=function(e){
