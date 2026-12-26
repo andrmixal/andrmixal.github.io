@@ -67,7 +67,7 @@ var HM={en:'Home',uk:'Головна',ru:'Главная',de:'Startseite',tr:'An
 var hm=document.getElementById('hm');
 hm.href='/'+lang+'/index.html';
 var hmt=HM[lang]||HM.en;hm.title=hmt;hm.setAttribute('aria-label',hmt);
-var PG='access alexianer-2026-11-30 archive blind case-summary comorbid contact diagnosis dicom discussion-2026 index ivanissevich letter-13 publications request symptoms tck tests timeline video'.split(' ');
+var PG='access alexianer-2026-11-30 archive blind case-summary comorbid contact dicom discussion-2026 index ivanissevich letter-13 publications request symptoms tck tests timeline video'.split(' ');
 function hasPage(n){return PG.indexOf(n)>=0;}
 var ml=f.match(/^letters\/files\/(\d+)\//);
 var mr=f.match(/^replies\/files\/(reply-\d+)\.pdf$/);
