@@ -46,7 +46,7 @@ function build(){
  var hm=document.createElement('a');hm.className='hm';hm.href='/'+L+'/index.html';
  var HMT={uk:'Головна',ru:'Главная',en:'Home',de:'Startseite',fr:'Accueil',pl:'Strona główna',bg:'Начало',ja:'ホーム',zh:'首页',tr:'Ana sayfa'};
  hm.title=HMT[L]||HMT.en;hm.setAttribute('aria-label',hm.title);
- var hmi=document.createElement('img');hmi.src='/img/home.svg';hmi.alt='';hm.appendChild(hmi);
+ var hmi=document.createElement('img');hmi.src='/img/home-vein.jpg';hmi.alt='';hm.appendChild(hmi);
  bar.appendChild(cls);bar.appendChild(hm);
  fr=document.createElement('iframe');fr.setAttribute('allow','fullscreen');
  box.appendChild(bar);box.appendChild(fr);
