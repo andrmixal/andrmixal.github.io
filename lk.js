@@ -34,7 +34,7 @@ var css='#xlk{position:fixed;inset:0;z-index:99999;background:#e8e8ea;display:no
 +'#xlk .cls{background:#4a6ea6;color:#fff}'
 +'#xlk .nt{background:#fff;color:#0b57d0}'
 +'#xlk .hm{flex:1;display:flex;justify-content:center;align-items:center}'
-+'#xlk .hm img{display:block;width:32px;height:32px;border:2px solid #a97c1b;border-radius:50%;box-sizing:border-box}'
++'#xlk .hm img,#xlk .hm video{display:block;width:32px;height:32px;border:2px solid #a97c1b;border-radius:50%;box-sizing:border-box;object-fit:cover}'
 +'#xlk iframe{flex:1;width:100%;border:0;background:#fff}'
 +'@media(max-width:700px){#xlk .btn{height:44px;line-height:42px;font-size:16px;padding:0 16px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -46,7 +46,7 @@ function build(){
  var hm=document.createElement('a');hm.className='hm';hm.href='/'+L+'/index.html';
  var HMT={uk:'Головна',ru:'Главная',en:'Home',de:'Startseite',fr:'Accueil',pl:'Strona główna',bg:'Начало',ja:'ホーム',zh:'首页',tr:'Ana sayfa'};
  hm.title=HMT[L]||HMT.en;hm.setAttribute('aria-label',hm.title);
- var hmi=document.createElement('img');hmi.src='/img/home-vein.jpg';hmi.alt='';hm.appendChild(hmi);
+ var hmi=document.createElement('video');hmi.autoplay=true;hmi.muted=true;hmi.loop=true;hmi.playsInline=true;hmi.setAttribute('playsinline','');hmi.setAttribute('muted','');hmi.setAttribute('aria-hidden','true');hmi.preload='none';hmi.poster='/img/home-vein-poster.jpg';var hms=document.createElement('source');hms.src='/img/home-vein.mp4';hms.type='video/mp4';hmi.appendChild(hms);hm.appendChild(hmi);
  bar.appendChild(cls);bar.appendChild(hm);
  fr=document.createElement('iframe');fr.setAttribute('allow','fullscreen');
  box.appendChild(bar);box.appendChild(fr);
