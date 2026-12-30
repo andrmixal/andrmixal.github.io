@@ -34,7 +34,6 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 function mk(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
 var hdr=document.querySelector('header .t'); if(!hdr)return;
 var lk=document.getElementById('lk');
-function addBtn(el){ if(lk) hdr.insertBefore(el,lk); else hdr.appendChild(el); }
 var shSvg='<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em"><path d="M13 5.5l7 6.5-7 6.5v-4.2c-5.2 0-8.6 1.7-10.5 5.2 0-6 3.4-9.9 10.5-10.4V5.5z"/></svg>';
 var sh=mk('<button class="swb" type="button" title="'+t('share')+'">'+shSvg+'</button>');
 var PHONE='380970121212';
