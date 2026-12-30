@@ -20,7 +20,6 @@ document.addEventListener('click',function(e){
  e.preventDefault();e.stopImmediatePropagation();
  location.href='/viewer.html?l='+L+'&b='+encodeURIComponent(cur+location.hash)+'&f='+encodeURIComponent(mm[1]);
 },true);
-// image viewer: add a visible back button
 new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){
  if(n.nodeType===1&&n.style&&n.style.zIndex==='9999'&&!n.querySelector('.bkb')){
   var b=document.createElement('button');b.className='bkb';b.textContent=T[0];

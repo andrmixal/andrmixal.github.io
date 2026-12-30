@@ -1,8 +1,3 @@
-/* Service worker: keeps HTML pages fresh.
-   GitHub Pages serves HTML with cache-control max-age=600, so a returning
-   visitor can see a build up to ten minutes old. Navigation requests are
-   always fetched from the network (cache bypassed); the cache is only a
-   fallback for offline / network failure. */
 const CACHE = 'site-2026-12-11-1';
 
 self.addEventListener('install', function () {

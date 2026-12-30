@@ -1,4 +1,3 @@
-/* Site widgets prototype: share button, write-me pencil, search, visit counter. */
 (function(){
 var API='https://site-likes.andrmixal.workers.dev';
 var L=(document.documentElement.lang||'uk');
@@ -36,7 +35,6 @@ function mk(html){var d=document.createElement('div');d.innerHTML=html;return d.
 var hdr=document.querySelector('header .t'); if(!hdr)return;
 var lk=document.getElementById('lk');
 function addBtn(el){ if(lk) hdr.insertBefore(el,lk); else hdr.appendChild(el); }
-/* share */
 var shSvg='<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em"><path d="M13 5.5l7 6.5-7 6.5v-4.2c-5.2 0-8.6 1.7-10.5 5.2 0-6 3.4-9.9 10.5-10.4V5.5z"/></svg>';
 var sh=mk('<button class="swb" type="button" title="'+t('share')+'">'+shSvg+'</button>');
 var PHONE='380970121212';
@@ -54,9 +52,7 @@ sh.addEventListener('click',function(){
  w.querySelector('.x').addEventListener('click',function(){w.remove()});
  w.addEventListener('click',function(ev){if(ev.target===w)w.remove()});
 });
-/* search removed by user request */
 
-/* visit counter in footer */
 
 var ft=document.querySelector('footer')||document.querySelector('main');
 var page=location.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'')||'index';
@@ -79,5 +75,4 @@ var cs=document.createElement('style');cs.textContent='nav details.more{display:
 if(isHome)fetch(API+'/api/stats').then(function(r){return r.json()}).then(function(j){vv.textContent=String(j.total==null?0:j.total)}).catch(function(){});}
 })();
 
-/* keep pages fresh: register the navigation service worker */
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){})})}

@@ -1,6 +1,6 @@
-/* Shared stylesheet for this page family (was inline in the HTML). */
 
-/* 78e53758 */
+
+
 h1,h2,h3{font-family:Arial,Helvetica,sans-serif}
 html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;background:#e8e8ea}
 #bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#f5f5f7;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:2}
@@ -23,7 +23,7 @@ body{background:#fff}
 @media(max-width:700px){#doc{padding:8px 4px 24px}#act .btn{padding:0 8px;font-size:13px}}
 @media(max-width:700px){h1{margin:0 0 20px}h2{margin-top:20px}}
 
-/* 8d8a255f */
+
 h1{font-size:clamp(20px,5vw,26px)!important;line-height:1.25!important;margin:0 0 20px!important}
 
 header .t{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center;gap:6px;-webkit-text-size-adjust:100%;text-size-adjust:100%}

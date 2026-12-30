@@ -1,4 +1,3 @@
-/* header layout styles */
 (function(){
 var css='#lk{display:flex;gap:10px;margin:18px 0 4px;align-items:center}'
 +'.lk-down{display:none!important}'
@@ -15,9 +14,7 @@ css+='header .t a.hc{margin-left:auto!important;flex:none}';
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
 
-/* external links: modal viewer with top bar (same look as the PDF viewer) */
 (function(){
-/* hosts known to allow embedding: only these open in the in-page modal. */
 var FRAME={};
 var OWN={'andrmixal.github.io':1,'andrmix.eu.org':1,'www.andrmix.eu.org':1};
 var TR={
@@ -92,7 +89,6 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 })();
 
-/* keep list position when a collapsible card closes */
 document.addEventListener('toggle',function(e){
  var d=e.target;
  if(!d||d.tagName!=='DETAILS'||d.open)return;

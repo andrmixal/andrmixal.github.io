@@ -71,11 +71,9 @@ var PG='access alexianer-2026-11-30 archive blind case-summary comorbid contact 
 function hasPage(n){return PG.indexOf(n)>=0;}
 var ml=f.match(/^letters\/files\/(\d+)\//);
 var mr=f.match(/^replies\/files\/(reply-\d+)\.pdf$/);
-/* the page that shows this document, when it has one of its own */
 var docPage='';
 if(mr&&hasPage(mr[1])){docPage=mr[1]+'.html';}
 else if(ml&&hasPage('letter-'+ml[1])){docPage='letter-'+ml[1]+'.html';}
-/* the page the reader came from, so the language chips stay on the same topic */
 var from='';try{from=q.get('from')||'';}catch(e){}
 var page=from;
 if(!page&&document.referrer){
@@ -87,7 +85,6 @@ if(page&&page.indexOf('.')<0)page+='.html';
 if(page){var bn=page.replace(/\.html$/,'');if(!hasPage(bn)||bn==='viewer')page='';}
 var fallbackPage=docPage||page||'timeline.html';
 var back='/'+lang+'/'+fallbackPage;
-/* language row: the same chips as on the site pages */
 var LANGS=['uk','en','ru'];
 var NL={uk:'\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430',en:'English',ru:'\u0420\u0443\u0441\u0441\u043a\u0438\u0439'};
 var fd;try{fd=decodeURIComponent(f);}catch(e){fd=f;}
@@ -106,14 +103,12 @@ try{
 var IMGRE=/\.(jpe?g|png|webp)$/i;
 if(!own){var sm=fd.match(/[_-](uk|en|ru|de|fr|pl|bg|tr|ja|zh)(-[0-9a-f]{8})?\.pdf$/i);if(sm)own=sm[1].toLowerCase();}
 if(!own&&IMGRE.test(fd))own='uk';
-/* the file must match the requested language: never show another language's PDF under this language */
 if(lang!==own&&vers[lang]&&vers[lang]!==fd){
  fd=vers[lang];f=fd;orig=fd;own=lang;
  url='/'+fd;name=fd.split('/').pop();document.title=name;
  dl.href=url;dl.setAttribute('download',name);
 }
 var disp=lang;
-/* a document with no other-language versions has nothing to switch to: no chips, no note */
 var multi=false;LANGS.forEach(function(l){if(vers[l]&&vers[l]!==fd)multi=true;});
 if(multi){setNote(lang);}else{var _nt=document.getElementById('nt');if(_nt)_nt.hidden=true;}
 var bar=document.getElementById('bar'),sp=bar.querySelector('.sp');
